@@ -1,5 +1,5 @@
 {
-  "titulo_video": "Checkpoint 1 v2 — El día que intentaron encadenar a Android",
+  "titulo_video": "El fin de los APKs libres: Google Play, clones falsos y el Flujo Avanzado (2025-2026)",
   "fps": 30,
   "ancho": 1920,
   "alto": 1080,
@@ -7,313 +7,387 @@
     {
       "id": "01_intro_robot",
       "tipo": "intro_robot",
-      "capitulo": "ESPECIAL FIN DE AÑO 2026",
+      "capitulo": "Documental · Parte 1 y 2",
       "titulo": "¿El fin de los APKs libres?",
-      "subtitulo": "Todo empezó en agosto de 2025.",
+      "subtitulo": "Del primer anuncio de Google al famoso Flujo Avanzado",
       "estilo": "gancho",
       "imagen_fondo": "arte/robot_encadenado.jpg",
       "sfx_inicio": "sfx/sfx_boom.wav",
-      "texto_subtitulo": "Ante todo, feliz Nochebuena si estás viendo esto en Año Viejo, o feliz Año Nuevo si ya pasó el primero de enero. Ponte cómodo, porque hoy repasamos cómo Google empezó a ponerle cadenas a los APKs en Android.",
-      "texto_voz": "Ante todo... feliz noche buena si estás viendo esto en año viejo, o feliz año nuevo si ya pasó el primero de enero. Ponte cómodo... porque hoy repasamos cómo gúgol empezó a ponerle cadenas a los a pe kás en ándroid.",
-      "duracion_segundos": 11.5,
-      "pausa_despues_segundos": 0.25
+      "texto_subtitulo": "Ante todo, feliz Nochebuena si estás viendo esto en Año Viejo, o feliz Año Nuevo si ya pasó el primero de enero. Ponte cómodo, porque hoy repasamos cómo Google empezó a ponerle cadenas a los APKs en Android, los escándalos de su propia tienda y el polémico Flujo Avanzado.",
+      "texto_voz": "Ante todo, feliz Nochebuena si estás viendo esto en Año Viejo, o feliz Año Nuevo si ya pasó el primero de enero. Ponte cómodo, porque hoy repasamos cómo Gúgol empezó a ponerle cadenas a los a pe kás en Ándroid, los escándalos de su propia tienda y el polémico Flujo Avanzado.",
+      "duracion_segundos": 16,
+      "pausa_despues_segundos": 0.35
     },
     {
-      "id": "02_anuncio_2025",
+      "id": "02_portal_es_2025",
       "tipo": "captura_zoom",
-      "capitulo": "25 DE AGOSTO DE 2025",
-      "titulo": "El anuncio que lo cambió todo",
+      "capitulo": "Agosto 2025 · El anuncio",
+      "titulo": "Verificación obligatoria en Android",
       "estilo": "capitulo",
       "transicion_entrada": "slide",
       "sfx_inicio": "sfx/sfx_whoosh.wav",
       "captura": {
-        "archivo": "capturas/captura_01_anuncio_2025.jpg",
+        "archivo": "capturas/es_01_portal_android.jpg",
         "ancho_px": 1440,
-        "alto_px": 2700,
-        "etiqueta_fuente": "Blog oficial de Android Developers",
-        "referencia": "elevating-android-security.html",
-        "foco_y_desde": 0.14,
-        "foco_y_hasta": 0.28,
-        "zoom_desde": 1.04,
-        "zoom_hasta": 1.24,
-        "tinte": "frio"
-      },
-      "texto_subtitulo": "Todo arrancó el 25 de agosto de 2025. Ese día, Suzanne Frey publicó en el blog oficial un artículo llamado: Una nueva capa de seguridad para dispositivos Android certificados. Suena inofensivo, pero ahí empezó el incendio.",
-      "texto_voz": "Todo arrancó el veinticinco de agosto de dos mil veinticinco. Ese día, susán frei publicó en el blog oficial un artículo llamado... Una nueva capa de seguridad para dispositivos ándroid certificados. Suena inofensivo... pero ahí empezó el incendio.",
-      "duracion_segundos": 12.0,
-      "pausa_despues_segundos": 0.25
-    },
-    {
-      "id": "03_malware_50x",
-      "tipo": "captura_zoom",
-      "capitulo": "EL ARGUMENTO",
-      "titulo": "50 veces más malware",
-      "estilo": "alerta",
-      "transicion_entrada": "fade",
-      "sfx_inicio": "sfx/sfx_marker.wav",
-      "captura": {
-        "archivo": "capturas/captura_01_anuncio_2025.jpg",
-        "ancho_px": 1440,
-        "alto_px": 2700,
-        "etiqueta_fuente": "Cita exacta del blog oficial",
-        "referencia": "25 de agosto de 2025",
-        "foco_x": 0.52,
-        "foco_y_desde": 0.36,
-        "foco_y_hasta": 0.382,
-        "zoom_desde": 1.45,
-        "zoom_hasta": 1.98,
-        "tinte": "alerta",
+        "alto_px": 1500,
+        "etiqueta_fuente": "Android Developers (ES)",
+        "referencia": "developer.android.com/developer-verification",
+        "foco_x": 0.48,
+        "foco_y_desde": 0.24,
+        "foco_y_hasta": 0.44,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.38,
+        "tinte": "frio",
         "resaltados": [
-          {
-            "x": 0.5389,
-            "y": 0.3767,
-            "w": 0.1437,
-            "h": 0.0082,
-            "color": "amarillo",
-            "inicio_seg": 1.6
-          }
+          { "x": 0.08, "y": 0.405, "w": 0.36, "h": 0.022, "color": "amarillo", "inicio_seg": 2.2 },
+          { "x": 0.47, "y": 0.448, "w": 0.22, "h": 0.018, "color": "rojo", "inicio_seg": 5.5 }
         ]
       },
-      "texto_subtitulo": "Su justificación principal fue directa: dijeron haber encontrado más de 50 veces más malware en fuentes externas de internet que en aplicaciones disponibles dentro de Google Play.",
-      "texto_voz": "Su justificación principal fue directa... dijeron haber encontrado más de cincuenta veces más málwer en fuentes externas de internet... que en aplicaciones disponibles dentro de gúgol plei.",
-      "duracion_segundos": 9.0,
-      "pausa_despues_segundos": 0.1
+      "texto_subtitulo": "Todo explotó en agosto de 2025. Google anunció en su portal oficial la verificación obligatoria de desarrolladores: ya no bastaría con revisar Google Play, ahora cualquier creador que quiera distribuir APKs en teléfonos certificados debe registrar su identidad y firmar cada aplicación.",
+      "texto_voz": "Todo explotó en agosto de dos mil veinticinco. Gúgol anunció en su portal oficial la verificación obligatoria de desarrolladores: ya no bastaría con revisar Gúgol Pléi, ahora cualquier creador que quiera distribuir a pe kás en teléfonos certificados debe registrar su identidad y firmar cada aplicación.",
+      "duracion_segundos": 16,
+      "pausa_despues_segundos": 0.3
+    },
+    {
+      "id": "03_argumento_50x_icono3d",
+      "tipo": "icono_3d_panel",
+      "capitulo": "La justificación oficial",
+      "titulo": "“50 veces más malware”",
+      "subtitulo": "Google comparó la medida con pedir identificación en un aeropuerto.",
+      "estilo": "dato",
+      "transicion_entrada": "slide",
+      "sfx_inicio": "sfx/sfx_pop_3d.wav",
+      "icono3d": {
+        "archivo": "arte/icono_3d_escudo_virus.jpg",
+        "cifra": "50×",
+        "etiqueta_cifra": "Según Google",
+        "acento": "#38BDF8"
+      },
+      "puntos": [
+        "Más de 50 veces más malware fuera de Google Play",
+        "Identificación obligatoria y clave privada registrada",
+        "Aplicable primero en Brasil, Indonesia, Singapur y Tailandia"
+      ],
+      "texto_subtitulo": "Su excusa principal fue clara: según datos internos de Google, las apps descargadas fuera de Play Store tendrían más de cincuenta veces más malware. Hasta lo vendieron como un simple control de identidad en el aeropuerto.",
+      "texto_voz": "Su excusa principal fue clara: según datos internos de Gúgol, las apps descargadas fuera de Pléi Estor tendrían más de cincuenta veces más málguer. Hasta lo vendieron como un simple control de identidad en el aeropuerto.",
+      "duracion_segundos": 13,
+      "pausa_despues_segundos": 0.25
     },
     {
       "id": "04_pausa_virus_play",
       "tipo": "pausa_comica",
-      "capitulo": "MOMENTO DE PAUSA",
+      "capitulo": "Pausa dramática",
       "titulo": "Un segundo...",
+      "frase_pausa": "Vaya, hasta Google sabe que en su tienda hay virus",
       "estilo": "alerta",
       "transicion_entrada": "corte",
       "sfx_inicio": "sfx/sfx_scratch.wav",
       "captura": {
-        "archivo": "capturas/captura_06_malware_play.jpg",
-        "ancho_px": 780,
-        "alto_px": 640,
-        "etiqueta_fuente": "SiliconANGLE · Troyano Necro en Google Play",
-        "referencia": "11M+ instalaciones",
-        "foco_y_desde": 0.5,
-        "foco_y_hasta": 0.5,
+        "archivo": "capturas/es_09_camscanner_necro.jpg",
+        "ancho_px": 1265,
+        "alto_px": 1180,
+        "etiqueta_fuente": "Alta Densidad · Google Play",
+        "referencia": "altadensidad.com · CamScanner (100M+)",
+        "foco_x": 0.5,
+        "foco_y_desde": 0.3,
+        "foco_y_hasta": 0.3,
         "zoom_desde": 1.0,
-        "zoom_hasta": 1.05
+        "zoom_hasta": 1.0
       },
-      "frase_pausa": "Vaya, hasta Google sabe que en su tienda hay virus",
-      "texto_subtitulo": "Espera un segundo... Vaya, hasta Google sabe que en su propia tienda también hay virus. Solo recuerda casos como Necro, con once millones de descargas dentro de Play Store, o Vapor, con decenas de millones más.",
-      "texto_voz": "Espera un segundo... Vaya, hasta gúgol sabe que en su propia tienda hay virus. Solo recuerda casos como necro, con once millones de descargas dentro de plei estor... o vapor, con decenas de millones más.",
-      "duracion_segundos": 10.5,
-      "pausa_despues_segundos": 0.35
+      "texto_subtitulo": "Espera un segundo... Vaya, hasta Google sabe que en su tienda hay virus. Solo recuerda a CamScanner, una app legítima con más de cien millones de descargas en Play Store que coló el troyano Necro en millones de celulares.",
+      "texto_voz": "Espera un segundo... Vaya, hasta Gúgol sabe que en su tienda hay virus. Solo recuerda a Cam Escáner, una app legítima con más de cien millones de descargas en Pléi Estor que coló el troyano Necro en millones de celulares.",
+      "duracion_segundos": 13,
+      "pausa_despues_segundos": 0.3
     },
     {
-      "id": "05_aeropuerto_y_libertad",
+      "id": "05_clon_whatsapp_patrocinado",
       "tipo": "captura_zoom",
-      "capitulo": "LA METÁFORA OFICIAL",
-      "titulo": "Como un control de aeropuerto",
-      "estilo": "dato",
-      "transicion_entrada": "slide",
-      "sfx_inicio": "sfx/sfx_marker.wav",
+      "capitulo": "Clones en anuncios",
+      "titulo": "WhatsApp falso patrocinado en Play Store",
+      "estilo": "alerta",
+      "transicion_entrada": "fade",
+      "sfx_inicio": "sfx/sfx_bruh_horn.wav",
       "captura": {
-        "archivo": "capturas/captura_01_anuncio_2025.jpg",
-        "ancho_px": 1440,
-        "alto_px": 2700,
-        "etiqueta_fuente": "Blog oficial · Identidad y promesa de libertad",
-        "referencia": "elevating-android-security.html",
+        "archivo": "capturas/es_06_whatsapp_clon.jpg",
+        "ancho_px": 1070,
+        "alto_px": 1240,
+        "etiqueta_fuente": "20minutos · Ciberseguridad",
+        "referencia": "20minutos.es · Octubre 2026",
         "foco_x": 0.48,
-        "foco_y_desde": 0.445,
-        "foco_y_hasta": 0.684,
-        "zoom_desde": 1.72,
-        "zoom_hasta": 1.78,
+        "foco_y_desde": 0.25,
+        "foco_y_hasta": 0.68,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.38,
+        "tinte": "alerta",
         "resaltados": [
-          {
-            "x": 0.3375,
-            "y": 0.4466,
-            "w": 0.1069,
-            "h": 0.0082,
-            "color": "cian",
-            "inicio_seg": 1.2
-          },
-          {
-            "x": 0.4313,
-            "y": 0.6836,
-            "w": 0.1361,
-            "h": 0.0082,
-            "color": "amarillo",
-            "inicio_seg": 7.0
-          }
+          { "x": 0.725, "y": 0.056, "w": 0.23, "h": 0.036, "color": "rojo", "inicio_seg": 1.4 },
+          { "x": 0.37, "y": 0.635, "w": 0.39, "h": 0.021, "color": "amarillo", "inicio_seg": 4.2 },
+          { "x": 0.04, "y": 0.663, "w": 0.48, "h": 0.021, "color": "amarillo", "inicio_seg": 5.0 },
+          { "x": 0.145, "y": 0.818, "w": 0.69, "h": 0.021, "color": "cian", "inicio_seg": 8.6 }
         ]
       },
-      "texto_subtitulo": "Lo vendieron como pedir tu identificación en un aeropuerto: verificar quién eres, sin revisar la app. Y juraron que los desarrolladores tendrían la misma libertad para distribuir fuera de Play Store.",
-      "texto_voz": "Lo vendieron como pedir tu identificación en un aeropuerto... verificar quién eres, sin revisar la aplicación. Y juraron... que los desarrolladores tendrían la misma libertad para distribuir fuera de plei estor.",
-      "duracion_segundos": 10.5,
+      "texto_subtitulo": "Y ni siquiera tienes que ir muy lejos. En plena Google Play Store se coló un clon falso de WhatsApp que superó las quinientas mil descargas, copiando ícono, capturas y saliendo como resultado patrocinado. ¡Y días antes pasó igual con un falso Google Chrome de más de cien mil descargas!",
+      "texto_voz": "Y ni siquiera tienes que ir muy lejos. En plena Gúgol Pléi Estor se coló un clon falso de Guatsap que superó las quinientas mil descargas, copiando ícono, capturas y saliendo como resultado patrocinado. ¡Y días antes pasó igual con un falso Gúgol Cróum de más de cien mil descargas!",
+      "duracion_segundos": 16,
+      "pausa_despues_segundos": 0.25
+    },
+    {
+      "id": "06_meme_seguridad_vip",
+      "tipo": "meme_escena",
+      "capitulo": "Doble estándar",
+      "titulo": "Seguridad VIP en la tienda",
+      "estilo": "dato",
+      "transicion_entrada": "corte",
+      "sfx_inicio": "sfx/sfx_vine_boom.wav",
+      "meme": {
+        "archivo": "memes/meme_payaso_seguridad.jpg",
+        "texto_arriba": "Google revisando tu APK de código abierto",
+        "texto_abajo": "Mientras los anuncios falsos entran por la puerta VIP",
+        "sello": "PLAY STORE VIP",
+        "color_sello": "#22C55E"
+      },
+      "texto_subtitulo": "Básicamente, revisan con lupa hasta la app de código abierto que hiciste en tu cuarto, mientras los clones que pagan anuncio patrocinado entran de gala con alfombra verde y sin que nadie les pida boleto.",
+      "texto_voz": "Básicamente, revisan con lupa hasta la app de código abierto que hiciste en tu cuarto, mientras los clones que pagan anuncio patrocinado entran de gala con alfombra verde y sin que nadie les pida boleto.",
+      "duracion_segundos": 11,
+      "pausa_despues_segundos": 0.25
+    },
+    {
+      "id": "07_caso_fuerte_spinok",
+      "tipo": "captura_zoom",
+      "capitulo": "El caso más grave",
+      "titulo": "SpinOk: 421 millones de descargas",
+      "estilo": "alerta",
+      "transicion_entrada": "fade",
+      "sfx_inicio": "sfx/sfx_vine_boom.wav",
+      "captura": {
+        "archivo": "capturas/es_07_spinok_xataka.jpg",
+        "ancho_px": 1100,
+        "alto_px": 920,
+        "etiqueta_fuente": "Xataka México · SpinOk",
+        "referencia": "xataka.com.mx · 421M descargas",
+        "foco_x": 0.5,
+        "foco_y_desde": 0.28,
+        "foco_y_hasta": 0.19,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.32,
+        "tinte": "alerta",
+        "resaltados": [
+          { "x": 0.425, "y": 0.105, "w": 0.38, "h": 0.050, "color": "rojo", "inicio_seg": 1.8 },
+          { "x": 0.17, "y": 0.160, "w": 0.295, "h": 0.050, "color": "amarillo", "inicio_seg": 3.5 }
+        ]
+      },
+      "texto_subtitulo": "Y si quieres un caso realmente fuerte para nunca olvidar: SpinOk. Un módulo espía disfrazado de minijuegos y premios que se coló en más de cien apps legítimas de Google Play y acumuló cuatrocientos veintiún millones de descargas. Podía espiar tu portapapeles, robar fotos, videos y hasta criptomonedas.",
+      "texto_voz": "Y si quieres un caso realmente fuerte para nunca olvidar: Espín óu kei. Un módulo espía disfrazado de minijuegos y premios que se coló en más de cien apps legítimas de Gúgol Pléi y acumuló cuatrocientos veintiún millones de descargas. Podía espiar tu portapapeles, robar fotos, videos y hasta criptomonedas.",
+      "duracion_segundos": 17,
       "pausa_despues_segundos": 0.3
     },
     {
-      "id": "06_timeline_2025",
-      "tipo": "timeline",
-      "capitulo": "HOJA DE RUTA · AGOSTO 2025",
-      "titulo": "El calendario que pusieron sobre la mesa",
-      "estilo": "capitulo",
+      "id": "08_meme_todo_bien",
+      "tipo": "meme_escena",
+      "capitulo": "Irónicamente...",
+      "titulo": "Todo está bajo control",
+      "estilo": "alerta",
+      "transicion_entrada": "corte",
+      "sfx_inicio": "sfx/sfx_bruh_horn.wav",
+      "meme": {
+        "archivo": "memes/meme_todo_bien_fuego.jpg",
+        "texto_arriba": "421 millones de descargas con spyware en Play Store",
+        "texto_abajo": "“Tranquilos, prohibiremos los APKs externos”",
+        "sello": "TODO BIEN",
+        "color_sello": "#F97316"
+      },
+      "texto_subtitulo": "Cuatrocientos veintiún millones de infecciones después en su propia tienda, la solución de Google no fue arreglar sus anuncios ni sus librerías de terceros... fue cerrar el grifo de los APKs externos.",
+      "texto_voz": "Cuatrocientos veintiún millones de infecciones después en su propia tienda, la solución de Gúgol no fue arreglar sus anuncios ni sus librerías de terceros... fue cerrar el grifo de los a pe kás externos.",
+      "duracion_segundos": 11,
+      "pausa_despues_segundos": 0.25
+    },
+    {
+      "id": "09_reacciones_es",
+      "tipo": "captura_zoom",
+      "capitulo": "La comunidad estalla",
+      "titulo": "F-Droid, EFF y “Darth Android”",
+      "estilo": "dato",
       "transicion_entrada": "slide",
       "sfx_inicio": "sfx/sfx_whoosh.wav",
-      "hitos": [
-        {
-          "fecha": "Octubre 2025",
-          "titulo": "Acceso anticipado",
-          "detalle": "Invitaciones cerradas para que desarrolladores probaran el registro."
-        },
-        {
-          "fecha": "Marzo 2026",
-          "titulo": "Abierto a todos",
-          "detalle": "Se habilita el registro global en las consolas de verificación."
-        },
-        {
-          "fecha": "Septiembre 2026",
-          "titulo": "Primeros países",
-          "detalle": "Brasil, Indonesia, Singapur y Tailandia entran en vigor primero."
-        },
-        {
-          "fecha": "2027 en adelante",
-          "titulo": "Despliegue global",
-          "detalle": "La verificación se extiende al resto del mundo en equipos certificados.",
-          "activo": true
-        }
-      ],
-      "texto_subtitulo": "Ese mismo día marcaron el reloj: octubre de 2025 para pruebas cerradas, marzo de 2026 abierto a todos, septiembre de 2026 en cuatro países piloto, y 2027 para todo el planeta.",
-      "texto_voz": "Ese mismo día marcaron el reloj... octubre de dos mil veinticinco para pruebas cerradas... marzo de dos mil veintiséis abierto a todos... septiembre de dos mil veintiséis en cuatro países piloto... y dos mil veintisiete, para todo el planeta.",
-      "duracion_segundos": 12.0,
-      "pausa_despues_segundos": 0.3
+      "captura": {
+        "archivo": "capturas/es_11_kao_reacciones.jpg",
+        "ancho_px": 1440,
+        "alto_px": 900,
+        "etiqueta_fuente": "Keep Android Open (ES)",
+        "referencia": "keepandroidopen.org/es/",
+        "foco_x": 0.52,
+        "foco_y_desde": 0.44,
+        "foco_y_hasta": 0.68,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.24,
+        "tinte": "frio",
+        "resaltados": [
+          { "x": 0.395, "y": 0.722, "w": 0.16, "h": 0.026, "color": "rojo", "inicio_seg": 2.4 },
+          { "x": 0.395, "y": 0.752, "w": 0.15, "h": 0.052, "color": "amarillo", "inicio_seg": 5.2 },
+          { "x": 0.665, "y": 0.722, "w": 0.22, "h": 0.052, "color": "cian", "inicio_seg": 8.0 }
+        ]
+      },
+      "texto_subtitulo": "Por eso la comunidad estalló al instante. F-Droid calificó la medida como una amenaza existencial. Cory Doctorow bautizó este giro como Darth Android. Y la EFF advirtió que controlar quién instala apps abre una vía directa hacia la censura en Internet.",
+      "texto_voz": "Por eso la comunidad estalló al instante. efe droid calificó la medida como una amenaza existencial. Cori Dóctorou bautizó este giro como Darz Ándroid. Y la e efe efe advirtió que controlar quién instala apps abre una vía directa hacia la censura en Internet.",
+      "duracion_segundos": 15,
+      "pausa_despues_segundos": 0.25
     },
     {
-      "id": "07_fdroid_estalla",
+      "id": "10_keepandroidopen_es",
       "tipo": "captura_zoom",
-      "capitulo": "LA COMUNIDAD ESTALLA",
-      "titulo": "F-Droid lo llamó una amenaza existencial",
+      "capitulo": "Resistencia global",
+      "titulo": "Más de 72 organizaciones unidas",
       "estilo": "alerta",
       "transicion_entrada": "fade",
       "sfx_inicio": "sfx/sfx_boom.wav",
       "captura": {
-        "archivo": "capturas/captura_04_fdroid_2025.jpg",
+        "archivo": "capturas/es_04_keepandroidopen.jpg",
         "ancho_px": 1440,
-        "alto_px": 1500,
-        "etiqueta_fuente": "Respuesta oficial de F-Droid · 29 de septiembre de 2025",
-        "referencia": "f-droid.org",
-        "foco_x": 0.43,
-        "foco_y_desde": 0.28,
-        "foco_y_hasta": 0.80,
-        "zoom_desde": 1.25,
-        "zoom_hasta": 1.62,
-        "tinte": "alerta",
-        "resaltados": [
-          {
-            "x": 0.30,
-            "y": 0.3376,
-            "w": 0.1535,
-            "h": 0.0155,
-            "color": "rojo",
-            "inicio_seg": 1.5
-          },
-          {
-            "x": 0.4785,
-            "y": 0.8896,
-            "w": 0.1104,
-            "h": 0.0155,
-            "color": "amarillo",
-            "inicio_seg": 6.8
-          }
-        ]
+        "alto_px": 1700,
+        "etiqueta_fuente": "Keep Android Open (ES)",
+        "referencia": "keepandroidopen.org/es/",
+        "foco_x": 0.5,
+        "foco_y_desde": 0.22,
+        "foco_y_hasta": 0.66,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.18,
+        "tinte": "neutro"
       },
-      "texto_subtitulo": "La respuesta no tardó ni un mes. F-Droid acusó a las tiendas comerciales de ser focos de spyware y rastreadores, y advirtió que el decreto de Google podría terminar con F-Droid tal como lo conocemos.",
-      "texto_voz": "La respuesta no tardó ni un mes. efe droid acusó a las tiendas comerciales de ser focos de espáiwer y rastreadores... y advirtió que el decreto de gúgol podría terminar con efe droid, tal como lo conocemos.",
-      "duracion_segundos": 11.5,
-      "pausa_despues_segundos": 0.25
-    },
-    {
-      "id": "08_eff_alerta",
-      "tipo": "captura_zoom",
-      "capitulo": "PRESIÓN INTERNACIONAL",
-      "titulo": "La EFF también levantó la voz",
-      "estilo": "alerta",
-      "transicion_entrada": "slide",
-      "sfx_inicio": "sfx/sfx_whoosh.wav",
-      "captura": {
-        "archivo": "capturas/captura_05_eff_2025.jpg",
-        "ancho_px": 1440,
-        "alto_px": 1400,
-        "etiqueta_fuente": "Electronic Frontier Foundation · Noviembre 2025",
-        "referencia": "eff.org",
-        "foco_x": 0.40,
-        "foco_y_desde": 0.44,
-        "foco_y_hasta": 0.68,
-        "zoom_desde": 1.24,
-        "zoom_hasta": 1.48,
-        "tinte": "frio"
-      },
-      "texto_subtitulo": "Y la Electronic Frontier Foundation fue aún más dura: calificó este control centralizado de aplicaciones como un camino cada vez más grande hacia la censura en internet, y advirtió que muchos voluntarios simplemente se irían de Android.",
-      "texto_voz": "Y la fundación e efe efe fue aún más dura... calificó este control centralizado como un camino cada vez más grande hacia la censura en internet... y advirtió que muchos voluntarios simplemente se irían de ándroid.",
-      "duracion_segundos": 11.5,
-      "pausa_despues_segundos": 0.25
-    },
-    {
-      "id": "09_muro_reacciones",
-      "tipo": "reaccion_muro",
-      "capitulo": "ASÍ RESPONDIÓ INTERNET",
-      "titulo": "Lo que dijo la gente cuando se anunció",
-      "estilo": "alerta",
-      "transicion_entrada": "fade",
-      "sfx_inicio": "sfx/sfx_whoosh.wav",
-      "citas": [
-        {
-          "autor": "Cory Doctorow",
-          "rol": "Activista digital",
-          "frase": "Bautizó el giro de Google como “Darth Android”: traicionar la promesa original de sistema abierto.",
-          "acento": "#FACC15",
-          "inicio_seg": 0.4
-        },
-        {
-          "autor": "72 organizaciones",
-          "rol": "23 países",
-          "frase": "Firmaron una carta abierta junto a F-Droid, VideoLAN, GrapheneOS y la Free Software Foundation.",
-          "acento": "#38BDF8",
-          "inicio_seg": 3.0
-        },
-        {
-          "autor": "+100.000 firmas",
-          "rol": "Change.org",
-          "frase": "Compré mi teléfono, es mi propiedad. Si quisiera un jardín cerrado, habría comprado un iPhone.",
-          "acento": "#FB7185",
-          "inicio_seg": 6.0
-        },
-        {
-          "autor": "Usuarios técnicos",
-          "rol": "Foros y peticiones",
-          "frase": "Incluso en Play Store entran virus. Esto no se siente como seguridad: se siente como control.",
-          "acento": "#34D399",
-          "inicio_seg": 8.6
-        }
-      ],
-      "texto_subtitulo": "Cory Doctorow lo bautizó como Darth Android. Setenta y dos organizaciones de veintitrés países firmaron contra la medida, y más de cien mil personas dejaron un mismo mensaje en Change.org: si quisieran un sistema cerrado, comprarían un iPhone.",
-      "texto_voz": "cori dóctorou lo bautizó como dart ándroid. Setenta y dos organizaciones de veintitrés países firmaron contra la medida... y más de cien mil personas dejaron un mismo mensaje... si quisieran un sistema cerrado, comprarían un áifon.",
-      "duracion_segundos": 12.5,
+      "texto_subtitulo": "Así nació Keep Android Open, respaldada por setenta y dos organizaciones de veintitrés países y más de cien mil firmas en Change.org. El mensaje fue brutalmente simple: tu teléfono está a punto de dejar de ser tuyo.",
+      "texto_voz": "Así nació Kip Ándroid Óupen, respaldada por setenta y dos organizaciones de veintitrés países y más de cien mil firmas en Cheinch punto org. El mensaje fue brutalmente simple: tu teléfono está a punto de dejar de ser tuyo.",
+      "duracion_segundos": 13,
       "pausa_despues_segundos": 0.3
     },
     {
-      "id": "10_cierre_v2",
-      "tipo": "tarjeta",
-      "capitulo": "SIGUIENTE PARTE · CHECKPOINT 2",
-      "titulo": "Y aun así... Google no dio marcha atrás",
-      "subtitulo": "En la próxima parte: qué cambió en 2026, el flujo de 24 horas y si Shizuku realmente nos salva.",
+      "id": "11_capitulo_flujo_avanzado",
+      "tipo": "icono_3d_panel",
+      "capitulo": "Parte 2 · El Flujo Avanzado",
+      "titulo": "La “válvula de escape” de Google",
+      "subtitulo": "En vez de cancelar el bloqueo, inventaron un candado de fricción.",
+      "estilo": "capitulo",
+      "transicion_entrada": "slide",
+      "sfx_inicio": "sfx/sfx_pop_3d.wav",
+      "icono3d": {
+        "archivo": "arte/icono_3d_candado.jpg",
+        "cifra": "9 pasos",
+        "etiqueta_cifra": "Para tu propio móvil",
+        "acento": "#F97316"
+      },
       "puntos": [
-        "La presión de gobiernos y bancos en 2026",
-        "Por qué el flujo avanzado no resuelve el problema",
-        "La verdad sobre Shizuku en 2027"
+        "Google no echó para atrás la verificación obligatoria",
+        "Creó el llamado Flujo Avanzado para usuarios expertos",
+        "Incluye pantallas de miedo, reinicio y espera obligatoria"
       ],
+      "texto_subtitulo": "Entramos a la segunda parte: ¿Google echó para atrás con toda esa presión? No. Para calmar a la comunidad en 2026, sacaron bajo la manga el llamado Flujo Avanzado. Sobre el papel suena bonito, pero en la práctica es un candado lleno de trabas.",
+      "texto_voz": "Entramos a la segunda parte: ¿Gúgol echó para atrás con toda esa presión? No. Para calmar a la comunidad en dos mil veintiséis, sacaron bajo la manga el llamado Flujo Avanzado. Sobre el papel suena bonito, pero en la práctica es un candado lleno de trabas.",
+      "duracion_segundos": 15,
+      "pausa_despues_segundos": 0.3
+    },
+    {
+      "id": "12_flujo_avanzado_noticia",
+      "tipo": "captura_zoom",
+      "capitulo": "Agosto 2026 · Despliegue",
+      "titulo": "Se lanza el Flujo Avanzado",
+      "estilo": "dato",
+      "transicion_entrada": "slide",
+      "sfx_inicio": "sfx/sfx_whoosh.wav",
+      "captura": {
+        "archivo": "capturas/es_08_flujo_avanzado.jpg",
+        "ancho_px": 1080,
+        "alto_px": 860,
+        "etiqueta_fuente": "Europa Press · Portaltic",
+        "referencia": "europapress.es · 19 ago 2026",
+        "foco_x": 0.45,
+        "foco_y_desde": 0.16,
+        "foco_y_hasta": 0.78,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.28,
+        "tinte": "frio",
+        "resaltados": [
+          { "x": 0.275, "y": 0.068, "w": 0.29, "h": 0.050, "color": "amarillo", "inicio_seg": 1.8 },
+          { "x": 0.29, "y": 0.885, "w": 0.16, "h": 0.024, "color": "cian", "inicio_seg": 6.5 }
+        ]
+      },
+      "texto_subtitulo": "En agosto de 2026, Europa Press confirmó el despliegue oficial del Flujo Avanzado. Mishaal Rahman explicó que es solo para apps no registradas, y que la verificación obligatoria arrancó el treinta de septiembre en Brasil, Indonesia, Singapur y Tailandia rumbo al bloqueo global de 2027.",
+      "texto_voz": "En agosto de dos mil veintiséis, Európa Pres confirmó el despliegue oficial del Flujo Avanzado. Mishál Rájman explicó que es solo para apps no registradas, y que la verificación obligatoria arrancó el treinta de septiembre en Brasil, Indonesia, Singapur y Tailandia rumbo al bloqueo global de dos mil veintisiete.",
+      "duracion_segundos": 16,
+      "pausa_despues_segundos": 0.3
+    },
+    {
+      "id": "13_puerta_trampa_9_pasos",
+      "tipo": "captura_zoom",
+      "capitulo": "Así funciona realmente",
+      "titulo": "Una puerta trampa de 9 pasos",
+      "estilo": "alerta",
+      "transicion_entrada": "fade",
+      "sfx_inicio": "sfx/sfx_tick_24h.wav",
+      "captura": {
+        "archivo": "capturas/es_10_kao_trampa.jpg",
+        "ancho_px": 1440,
+        "alto_px": 900,
+        "etiqueta_fuente": "Keep Android Open (ES)",
+        "referencia": "Los 9 pasos del Flujo Avanzado",
+        "foco_x": 0.42,
+        "foco_y_desde": 0.28,
+        "foco_y_hasta": 0.62,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.38,
+        "tinte": "alerta",
+        "resaltados": [
+          { "x": 0.135, "y": 0.068, "w": 0.56, "h": 0.042, "color": "amarillo", "inicio_seg": 1.6 },
+          { "x": 0.14, "y": 0.556, "w": 0.17, "h": 0.036, "color": "rojo", "inicio_seg": 5.2 },
+          { "x": 0.53, "y": 0.896, "w": 0.22, "h": 0.024, "color": "cian", "inicio_seg": 10.2 }
+        ]
+      },
+      "texto_subtitulo": "Mira lo que te obligan a hacer: activar opciones de desarrollador tocando siete veces la compilación, ignorar pantallas de coacción, meter tu PIN, reiniciar el teléfono y esperar veinticuatro horas obligatorias. Y lo peor: todo corre dentro de los Servicios de Google Play, así que pueden endurecerlo cuando quieran.",
+      "texto_voz": "Mira lo que te obligan a hacer: activar opciones de desarrollador tocando siete veces la compilación, ignorar pantallas de coacción, meter tu pin, reiniciar el teléfono y esperar veinticuatro horas obligatorias. Y lo peor: todo corre dentro de los Servicios de Gúgol Pléi, así que pueden endurecerlo cuando quieran.",
+      "duracion_segundos": 17,
+      "pausa_despues_segundos": 0.25
+    },
+    {
+      "id": "14_meme_esperando_24h",
+      "tipo": "meme_escena",
+      "capitulo": "Mientras tanto...",
+      "titulo": "24 horas de espera",
+      "estilo": "dato",
+      "transicion_entrada": "corte",
+      "sfx_inicio": "sfx/sfx_sad_trombone.wav",
+      "meme": {
+        "archivo": "memes/meme_esperando_24h.jpg",
+        "texto_arriba": "Yo tras activar el flujo avanzado en mi propio celular",
+        "texto_abajo": "Esperando 24 horas para instalar una app",
+        "sello": "MODO 24H...",
+        "color_sello": "#FACC15"
+      },
+      "texto_subtitulo": "Literalmente así te ves esperando un día entero en tu propia casa solo para que Google te dé permiso de instalar un APK en un teléfono que tú pagaste. Ah, eso sí: el comando ADB sigue funcionando sin espera.",
+      "texto_voz": "Literalmente así te ves esperando un día entero en tu propia casa solo para que Gúgol te dé permiso de instalar un a pe ká en un teléfono que tú pagaste. Ah, eso sí: el comando a de be sigue funcionando sin espera.",
+      "duracion_segundos": 12,
+      "pausa_despues_segundos": 0.3
+    },
+    {
+      "id": "15_cierre_y_adelanto_shizuku",
+      "tipo": "icono_3d_panel",
+      "capitulo": "Próxima parte",
+      "titulo": "¿Podrá Shizuku salvarnos?",
+      "subtitulo": "ADB no tiene espera de 24 horas... y ahí empieza lo interesante.",
       "estilo": "cierre",
       "transicion_entrada": "slide",
       "sfx_inicio": "sfx/sfx_boom.wav",
-      "texto_subtitulo": "Y aun con toda esa presión, Google no retrocedió. En la segunda parte vemos qué pasó en 2026, por qué siguieron adelante y si Shizuku realmente nos salva.",
-      "texto_voz": "Y aun con toda esa presión... gúgol no retrocedió. En la segunda parte vemos qué pasó en dos mil veintiséis, por qué siguieron adelante... y si shi su ku realmente nos salva.",
-      "duracion_segundos": 9.5,
-      "pausa_despues_segundos": 0.7
+      "icono3d": {
+        "archivo": "arte/icono_3d_reloj_24h.jpg",
+        "cifra": "PARTE 3",
+        "etiqueta_cifra": "Muy pronto",
+        "acento": "#FACC15"
+      },
+      "puntos": [
+        "La instalación por ADB sigue exenta del bloqueo",
+        "Shizuku usa ADB inalámbrico desde el propio móvil",
+        "Comenta qué opinas del Flujo Avanzado y si usarías Shizuku"
+      ],
+      "texto_subtitulo": "Aquí viene la pregunta del millón: si ADB sigue libre sin esperar veinticuatro horas, ¿podría Shizuku convertirse en el salvavidas de los usuarios avanzados sin PC? Eso lo destapamos en la siguiente parte. Suscríbete, deja tu opinión en los comentarios y nos vemos allá.",
+      "texto_voz": "Aquí viene la pregunta del millón: si a de be sigue libre sin esperar veinticuatro horas, ¿podría Shizúcu convertirse en el salvavidas de los usuarios avanzados sin pe ce? Eso lo destapamos en la siguiente parte. Suscríbete, deja tu opinión en los comentarios y nos vemos allá.",
+      "duracion_segundos": 15,
+      "pausa_despues_segundos": 0.6
     }
   ]
 }

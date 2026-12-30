@@ -1,8 +1,8 @@
 /**
- * Composición principal v2 con ritmo editorial real de YouTube:
- * - Usa <TransitionSeries> con fundidos, barridos y cortes secos (para la pausa cómica).
- * - Integra cama musical ambiente a volumen bajo y SFX sincronizados por escena.
- * - Superpone subtítulos dinámicos palabra por palabra (SubtitulosPro) y grano global.
+ * Composición principal v3 (Checkpoint 1 + 2: Flujo Avanzado):
+ * - Usa <TransitionSeries> con fundidos, barridos y cortes secos (pausa cómica y memes).
+ * - Integra cama musical ambiente a volumen bajo + SFX documentales y de meme.
+ * - Combina capturas reales EN ESPAÑOL con zoom/marcador, íconos 3D, memes y subtítulos Pro.
  */
 import React from 'react';
 import { Audio } from '@remotion/media';
@@ -12,7 +12,9 @@ import { slide } from '@remotion/transitions/slide';
 import { AbsoluteFill, staticFile, useVideoConfig } from 'remotion';
 import { CapaCinematografica } from './components/CapaCinematografica';
 import { EscenaCapturaPro } from './components/EscenaCapturaPro';
+import { EscenaIcono3D } from './components/EscenaIcono3D';
 import { EscenaIntroRobot } from './components/EscenaIntroRobot';
+import { EscenaMeme } from './components/EscenaMeme';
 import { EscenaPausa } from './components/EscenaPausa';
 import { EscenaReaccionMuro } from './components/EscenaReaccionMuro';
 import { EscenaTarjeta } from './components/EscenaTarjeta';
@@ -56,6 +58,10 @@ function renderVisual(escena: Escena, indice: number, total: number) {
       return <EscenaTimeline escena={escena} />;
     case 'reaccion_muro':
       return <EscenaReaccionMuro escena={escena} />;
+    case 'icono_3d_panel':
+      return <EscenaIcono3D escena={escena} />;
+    case 'meme_escena':
+      return <EscenaMeme escena={escena} />;
     default:
       return <EscenaTarjeta escena={escena} indice={indice} total={total} />;
   }
@@ -66,8 +72,8 @@ export const Documental: React.FC<DocumentalProps> = ({ guion, subtitulos }) => 
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#07090d' }}>
-      {/* Cama musical ambiente oscura, muy suave y en bucle continuo */}
-      <Audio src={staticFile('sfx/musica_ambiente.wav')} loop volume={0.14} />
+      {/* Cama musical ambiente oscura, suave y en bucle continuo */}
+      <Audio src={staticFile('sfx/musica_ambiente.wav')} loop volume={0.13} />
 
       <TransitionSeries>
         {guion.escenas.map((escena, idx) => {
@@ -88,7 +94,6 @@ export const Documental: React.FC<DocumentalProps> = ({ guion, subtitulos }) => 
                   timing={linearTiming({ durationInFrames: FRAMES_TRANSICION })}
                 />
               ) : null}
-
               <TransitionSeries.Sequence durationInFrames={dur} name={escena.id}>
                 <AbsoluteFill>
                   {renderVisual(escena, idx, guion.escenas.length)}
@@ -96,7 +101,11 @@ export const Documental: React.FC<DocumentalProps> = ({ guion, subtitulos }) => 
                   {escena.sfx_inicio ? (
                     <Audio
                       src={staticFile(escena.sfx_inicio)}
-                      volume={escena.tipo === 'pausa_comica' ? 0.65 : 0.36}
+                      volume={
+                        escena.tipo === 'pausa_comica' || escena.tipo === 'meme_escena'
+                          ? 0.62
+                          : 0.36
+                      }
                     />
                   ) : null}
                   <SubtitulosPro

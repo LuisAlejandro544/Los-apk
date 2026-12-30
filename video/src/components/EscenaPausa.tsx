@@ -98,7 +98,7 @@ export const EscenaPausa: React.FC<{ escena: Escena }> = ({ escena }) => {
               boxShadow: '0 8px 20px rgba(0,0,0,0.5)',
             }}
           >
-            SILICONANGLE · GOOGLE PLAY
+            {escena.captura?.etiqueta_fuente ? escena.captura.etiqueta_fuente.toUpperCase() : "GOOGLE PLAY"}
           </div>
         </div>
       </AbsoluteFill>

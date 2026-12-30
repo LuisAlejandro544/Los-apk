@@ -1,13 +1,15 @@
 /**
- * Tipos TypeScript del pipeline v2 estilo documental profesional de YouTube.
+ * Tipos TypeScript del pipeline v3 (Checkpoint 1 + 2: Flujo Avanzado).
+ * Incluye escenas de captura con zoom en español, pausa cómica, íconos 3D y memes.
  */
-
 export type TipoEscena =
   | 'intro_robot'
   | 'captura_zoom'
   | 'pausa_comica'
   | 'timeline'
   | 'reaccion_muro'
+  | 'icono_3d_panel'
+  | 'meme_escena'
   | 'tarjeta';
 
 export type EstiloVisual = 'gancho' | 'capitulo' | 'dato' | 'alerta' | 'cierre';
@@ -44,12 +46,36 @@ export interface CapturaZoom {
   foco_x?: number;
   /** Zoom inicial (ej. 1.0 = página ancha). */
   zoom_desde: number;
-  /** Zoom final (ej. 1.85 = acercamiento directo al párrafo). */
+  /** Zoom final (ej. 1.5 = acercamiento directo al titular/párrafo). */
   zoom_hasta: number;
   /** Zonas exactas que se subrayan con efecto marcador durante la escena. */
   resaltados?: ResaltadoTexto[];
   /** Tinte cálido/frío opcional para variar el ritmo visual. */
   tinte?: 'neutro' | 'alerta' | 'frio';
+}
+
+export interface Icono3DConfig {
+  /** Ruta relativa en video/public/arte/. */
+  archivo: string;
+  /** Cifra o sello visual gigante junto al ícono 3D (ej. "50×", "9 pasos", "24h"). */
+  cifra?: string;
+  /** Texto corto debajo de la cifra. */
+  etiqueta_cifra?: string;
+  /** Color de acento hexadecimal. */
+  acento?: string;
+}
+
+export interface MemeConfig {
+  /** Ruta relativa en video/public/memes/. */
+  archivo: string;
+  /** Texto cómico superior (estilo meme de YouTube). */
+  texto_arriba?: string;
+  /** Texto cómico inferior sobre el remate visual. */
+  texto_abajo?: string;
+  /** Sello inclinado tipo sticker (ej. "PLAY STORE VIP", "MODO 24H"). */
+  sello?: string;
+  /** Color del sello. */
+  color_sello?: string;
 }
 
 export interface HitoTimeline {
@@ -64,7 +90,6 @@ export interface CitaReaccion {
   rol: string;
   frase: string;
   acento: string;
-  /** Segundo relativo en que entra la tarjeta. */
   inicio_seg: number;
 }
 
@@ -76,25 +101,17 @@ export interface Escena {
   subtitulo?: string;
   puntos?: string[];
   estilo: EstiloVisual;
-  /** Transición desde la escena anterior (se omite en la primera). */
   transicion_entrada?: TipoTransicion;
-  /** Efecto de sonido opcional al iniciar la escena (ruta en public/sfx/). */
   sfx_inicio?: string;
-  /** Arte de fondo opcional (para intro_robot). */
   imagen_fondo?: string;
-  /** Datos para captura_zoom o pausa_comica. */
   captura?: CapturaZoom;
-  /** Texto de remate para escena de pausa cómica. */
+  icono3d?: Icono3DConfig;
+  meme?: MemeConfig;
   frase_pausa?: string;
-  /** Datos para escena timeline. */
   hitos?: HitoTimeline[];
-  /** Datos para muro de reacciones. */
   citas?: CitaReaccion[];
-  /** Texto limpio para subtítulos. */
   texto_subtitulo: string;
-  /** Texto fonético para Edge-TTS / Loquendo. */
   texto_voz?: string;
-  /** Ruta relativa del audio generado en video/public/. */
   audio?: string;
   duracion_segundos: number;
   pausa_despues_segundos?: number;

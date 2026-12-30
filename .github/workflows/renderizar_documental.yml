@@ -213,7 +213,7 @@ jobs:
           mkdir -p out
           HILOS=$(nproc)
           if [ "$RESOLUCION_SALIDA" = "720p" ]; then
-            ESCALA="0.6666666667"
+            ESCALA="0.6666666666666666"
           else
             ESCALA="1"
           fi

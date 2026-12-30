@@ -1,34 +1,154 @@
 {
-  "titulo_video": "Plantilla base — Documental fin de año 2026",
+  "titulo_video": "Checkpoint 1 — El primer anuncio de Google (25 de agosto de 2025)",
   "fps": 30,
   "ancho": 1920,
   "alto": 1080,
   "escenas": [
     {
-      "id": "01_gancho",
-      "capitulo": "PRÓLOGO · 31 DE DICIEMBRE DE 2026",
-      "titulo": "Lo que realmente pasó con los APKs en 2026",
-      "subtitulo": "Y lo que llega a nivel global en enero de 2027.",
+      "id": "01_saludo",
+      "capitulo": "PRÓLOGO · FIN DE AÑO 2026",
+      "titulo": "Antes que nada, felices fiestas",
+      "subtitulo": "Documental: todo lo que pasó con los APKs y el futuro de Android.",
+      "puntos": [
+        "Voz Edge-TTS en español (estilo clásico de YouTube)",
+        "Parte 1: el origen real de la medida en agosto de 2025",
+        "Fuentes oficiales y capturas reales paso a paso"
+      ],
       "estilo": "gancho",
-      "texto_subtitulo": "Hoy termina 2026, y en enero de 2027 cambian las reglas para instalar APKs fuera de tiendas oficiales.",
-      "texto_voz": "Hoy termina dos mil veintiséis... y en enero de dos mil veintisiete, cambian las reglas para instalar a pe kás fuera de tiendas oficiales.",
-      "duracion_segundos": 6.5,
+      "texto_subtitulo": "Ante todo, feliz Nochebuena si estás viendo esto en Año Viejo, o feliz Año Nuevo si ya pasó el primero de enero. Hoy te cuento, desde el principio, todo lo que pasó con los APKs en Android.",
+      "texto_voz": "Ante todo... feliz noche buena si estás viendo esto en año viejo, o feliz año nuevo si ya pasó el primero de enero. Hoy te cuento, desde el principio, todo lo que pasó con los a pe kás en ándroid.",
+      "duracion_segundos": 11.5,
+      "pausa_despues_segundos": 0.45
+    },
+    {
+      "id": "02_el_primer_anuncio",
+      "capitulo": "CAPÍTULO 1 · 25 DE AGOSTO DE 2025",
+      "titulo": "El día en que empezó todo",
+      "estilo": "capitulo",
+      "captura": {
+        "archivo": "capturas/captura_01_anuncio_2025.jpg",
+        "etiqueta_fuente": "Blog oficial de Android Developers · 25 de agosto de 2025",
+        "referencia": "elevating-android-security.html",
+        "scroll_desde": 0.0,
+        "scroll_hasta": 0.16,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.02
+      },
+      "texto_subtitulo": "Para entender por qué hoy estamos así, hay que volver al 25 de agosto de 2025. Ese día, Suzanne Frey publicó en el blog oficial un artículo llamado: Una nueva capa de seguridad para dispositivos Android certificados.",
+      "texto_voz": "Para entender por qué hoy estamos así... hay que volver al veinticinco de agosto de dos mil veinticinco. Ese día, Susán Frei publicó en el blog oficial un artículo llamado... Una nueva capa de seguridad para dispositivos ándroid certificados.",
+      "duracion_segundos": 12.5,
       "pausa_despues_segundos": 0.4
     },
     {
-      "id": "02_placeholder",
-      "capitulo": "PLANTILLA LISTA",
-      "titulo": "Esperando el guion definitivo",
-      "subtitulo": "Esta rama ya incluye las skills de Remotion, FFmpeg y el flujo en la nube.",
-      "puntos": [
-        "Soporte Edge-TTS automático en español",
-        "Soporte Kokoro-82M (Apache 2.0) en CPU",
-        "Soporte para audios propios estilo Loquendo"
-      ],
+      "id": "03_excusa_50x_y_aeropuerto",
+      "capitulo": "CAPÍTULO 1 · EL ARGUMENTO DE GOOGLE",
+      "titulo": "“50 veces más malware” y el aeropuerto",
+      "estilo": "alerta",
+      "captura": {
+        "archivo": "capturas/captura_01_anuncio_2025.jpg",
+        "etiqueta_fuente": "Blog oficial de Android Developers · Cita del análisis de seguridad",
+        "referencia": "elevating-android-security.html",
+        "scroll_desde": 0.16,
+        "scroll_hasta": 0.34,
+        "zoom_desde": 1.01,
+        "zoom_hasta": 1.035
+      },
+      "texto_subtitulo": "Su argumento principal fue directo: aseguraron haber encontrado más de 50 veces más malware en apps descargadas de internet que en Google Play. Y lo vendieron como revisar el documento en un aeropuerto: verificar quién eres, no revisar tu maleta.",
+      "texto_voz": "Su argumento principal fue directo... aseguraron haber encontrado más de cincuenta veces más málwer en aplicaciones descargadas de internet que en gúgol plei. Y lo vendieron como revisar el documento en un aeropuerto... verificar quién eres, pero supuestamente sin revisar tu maleta.",
+      "duracion_segundos": 14.5,
+      "pausa_despues_segundos": 0.4
+    },
+    {
+      "id": "04_apoyos_y_promesa",
+      "capitulo": "CAPÍTULO 1 · LA PROMESA OFICIAL",
+      "titulo": "Consola aparte y la frase de la polémica",
+      "estilo": "dato",
+      "captura": {
+        "archivo": "capturas/captura_01_anuncio_2025.jpg",
+        "etiqueta_fuente": "Blog oficial de Android Developers · Apoyos y cuentas",
+        "referencia": "elevating-android-security.html",
+        "scroll_desde": 0.34,
+        "scroll_hasta": 0.56,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.025
+      },
+      "texto_subtitulo": "También presumieron apoyo de bancos de Brasil y gobiernos de Indonesia y Tailandia. Prometieron una consola nueva para quien publica fuera de Play Store, cuentas para estudiantes y hobbyists, y aseguraron que el sideloading tendría la misma libertad.",
+      "texto_voz": "También presumieron apoyo de bancos de Brasil y gobiernos de Indonesia y Tailandia. Prometieron una consola nueva para quien publica fuera de plei estor, cuentas para estudiantes y jóbists... y aseguraron que el said lou ding seguiría teniendo la misma libertad.",
+      "duracion_segundos": 14.0,
+      "pausa_despues_segundos": 0.4
+    },
+    {
+      "id": "05_cronologia_original",
+      "capitulo": "CAPÍTULO 1 · EL CALENDARIO ANUNCIADO",
+      "titulo": "La hoja de ruta que nos prometieron en 2025",
       "estilo": "capitulo",
-      "texto_subtitulo": "A continuación definiremos el guion completo, las escenas exactas y la voz que prefieras para el documental.",
-      "duracion_segundos": 6.0,
-      "pausa_despues_segundos": 0.5
+      "captura": {
+        "archivo": "capturas/captura_01_anuncio_2025.jpg",
+        "etiqueta_fuente": "Blog oficial de Android Developers · Timeline original (agosto 2025)",
+        "referencia": "elevating-android-security.html",
+        "scroll_desde": 0.56,
+        "scroll_hasta": 0.72,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.03
+      },
+      "texto_subtitulo": "Ese mismo día dejaron marcada la hoja de ruta: octubre de 2025 para acceso anticipado, marzo de 2026 abierto a todos, septiembre de 2026 en Brasil, Indonesia, Singapur y Tailandia, y 2027 para el resto del planeta.",
+      "texto_voz": "Ese mismo día dejaron marcada la hoja de ruta... octubre de dos mil veinticinco para acceso anticipado... marzo de dos mil veintiséis abierto a todos... septiembre de dos mil veintiséis en Brasil, Indonesia, Singapur y Tailandia... y dos mil veintisiete, para el resto del planeta.",
+      "duracion_segundos": 14.0,
+      "pausa_despues_segundos": 0.45
+    },
+    {
+      "id": "06_portal_oficial",
+      "capitulo": "CAPÍTULO 1 · EL PORTAL DE VERIFICACIÓN",
+      "titulo": "Cómo terminó plasmado en la web oficial",
+      "estilo": "dato",
+      "captura": {
+        "archivo": "capturas/captura_02_portal_2026.jpg",
+        "etiqueta_fuente": "Portal oficial · Android Developer Verification",
+        "referencia": "developer.android.com/developer-verification",
+        "scroll_desde": 0.0,
+        "scroll_hasta": 0.42,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.02
+      },
+      "texto_subtitulo": "Hoy, en el portal oficial de verificación, esa idea ya está estructurada en dos caminos: Play Console o la consola externa de Android, con el calendario apuntando directo al salto global de 2027.",
+      "texto_voz": "Hoy, en el portal oficial de verificación, esa idea ya está estructurada en dos caminos... plei cónsol o la consola externa de ándroid, con el calendario apuntando directo al salto global de dos mil veintisiete.",
+      "duracion_segundos": 12.0,
+      "pausa_despues_segundos": 0.4
+    },
+    {
+      "id": "07_reaccion_comunidad",
+      "capitulo": "CAPÍTULO 1 · LA REACCIÓN INMEDIATA",
+      "titulo": "Pero la comunidad no se lo creyó",
+      "estilo": "alerta",
+      "captura": {
+        "archivo": "capturas/captura_03_reaccion_comunidad.jpg",
+        "etiqueta_fuente": "Campaña comunitaria · Keep Android Open",
+        "referencia": "keepandroidopen.org",
+        "scroll_desde": 0.0,
+        "scroll_hasta": 0.32,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.03
+      },
+      "texto_subtitulo": "En cuestión de semanas, desarrolladores independientes y proyectos open source encendieron las alarmas. Para ellos, pedir identidad oficial y llave registrada no era solo un control de seguridad: era cambiar las reglas de Android para siempre.",
+      "texto_voz": "En cuestión de semanas, desarrolladores independientes y proyectos oupen sors encendieron las alarmas. Para ellos, pedir identidad oficial y llave registrada no era solo un control de seguridad... era cambiar las reglas de ándroid para siempre.",
+      "duracion_segundos": 13.5,
+      "pausa_despues_segundos": 0.45
+    },
+    {
+      "id": "08_cierre_checkpoint_1",
+      "capitulo": "FIN DEL CHECKPOINT 1",
+      "titulo": "Así empezó la tormenta de 2025",
+      "subtitulo": "En la siguiente parte veremos el flujo de 24 horas, por qué Google no dio marcha atrás y si Shizuku realmente ayuda.",
+      "puntos": [
+        "Primer anuncio verificado: 25 de agosto de 2025",
+        "Capturas reales integradas con scroll suave vertical",
+        "Listo para revisar y pasar al Checkpoint 2"
+      ],
+      "estilo": "cierre",
+      "texto_subtitulo": "Y así fue como todo arrancó en agosto de 2025. En la siguiente parte veremos qué pasó en 2026, por qué Google no dio marcha atrás y si Shizuku realmente sirve.",
+      "texto_voz": "Y así fue como todo arrancó en agosto de dos mil veinticinco. En la siguiente parte veremos qué pasó en dos mil veintiséis, por qué gúgol no dio marcha atrás... y si shi su ku realmente sirve.",
+      "duracion_segundos": 10.5,
+      "pausa_despues_segundos": 0.8
     }
   ]
 }

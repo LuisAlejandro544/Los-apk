@@ -1,18 +1,20 @@
 /**
  * Composición principal del documental.
- * Recorre todas las escenas definidas en el guion JSON, encadena sus duraciones
- * en fotogramas y reproduce la pista de voz asociada cuando existe.
+ * Recorre todas las escenas del guion JSON; si la escena incluye una captura web,
+ * aplica el desplazamiento suave vertical con EscenaCaptura; de lo contrario usa
+ * EscenaTarjeta. Siempre mantiene los subtítulos legibles encima.
  */
 import React from 'react';
 import { Audio } from '@remotion/media';
 import { AbsoluteFill, Series, staticFile, useVideoConfig } from 'remotion';
+import { EscenaCaptura } from './components/EscenaCaptura';
 import { EscenaTarjeta } from './components/EscenaTarjeta';
 import { Subtitulos } from './components/Subtitulos';
 import type { GuionDocumental } from './types';
 
 export type DocumentalProps = {
   guion: GuionDocumental;
-}
+};
 
 export const Documental: React.FC<DocumentalProps> = ({ guion }) => {
   const { fps } = useVideoConfig();
@@ -30,11 +32,19 @@ export const Documental: React.FC<DocumentalProps> = ({ guion }) => {
           return (
             <Series.Sequence key={escena.id} durationInFrames={duracionFrames}>
               <AbsoluteFill>
-                <EscenaTarjeta
-                  escena={escena}
-                  indice={indice}
-                  total={guion.escenas.length}
-                />
+                {escena.captura ? (
+                  <EscenaCaptura
+                    escena={escena}
+                    indice={indice}
+                    total={guion.escenas.length}
+                  />
+                ) : (
+                  <EscenaTarjeta
+                    escena={escena}
+                    indice={indice}
+                    total={guion.escenas.length}
+                  />
+                )}
                 {escena.audio ? <Audio src={staticFile(escena.audio)} /> : null}
                 <Subtitulos texto={escena.texto_subtitulo} />
               </AbsoluteFill>

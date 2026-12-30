@@ -1,5 +1,5 @@
 {
-  "_comentario": "Diccionario fonético para que motores TTS y Loquendo pronuncien siglas y términos en inglés correctamente. El subtítulo en pantalla sigue usando texto_subtitulo sin modificar.",
+  "_comentario": "Diccionario fonético para que Edge-TTS, Kokoro o Loquendo pronuncien bien siglas, nombres y términos en inglés. El subtítulo en pantalla siempre muestra texto_subtitulo con ortografía normal.",
   "reemplazos": {
     "APKs": "a pe kás",
     "APK": "a pe ká",
@@ -10,14 +10,23 @@
     "Google Play Protect": "gúgol plei protéct",
     "Play Protect": "plei protéct",
     "Google Play": "gúgol plei",
+    "Play Console": "plei cónsol",
+    "Android Developer Console": "ándroid devéloper cónsol",
+    "Android Developers Blog": "ándroid devélopers blog",
     "Google": "gúgol",
+    "Android": "ándroid",
     "F-Droid": "efe droid",
+    "Suzanne Frey": "susán frei",
+    "FEBRABAN": "febrabán",
     "YouTube": "yútub",
     "DMA": "de eme a",
     "API": "a pi",
     "APIs": "a pis",
+    "malware": "málwer",
     "root": "rut",
     "open source": "oupen sors",
-    "Advanced Flow": "advánsd flou"
+    "hobbyists": "jóbists",
+    "Advanced Flow": "advánsd flou",
+    "Keep Android Open": "kip ándroid óupen"
   }
 }

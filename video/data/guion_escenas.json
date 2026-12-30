@@ -1,0 +1,34 @@
+{
+  "titulo_video": "Plantilla base — Documental fin de año 2026",
+  "fps": 30,
+  "ancho": 1920,
+  "alto": 1080,
+  "escenas": [
+    {
+      "id": "01_gancho",
+      "capitulo": "PRÓLOGO · 31 DE DICIEMBRE DE 2026",
+      "titulo": "Lo que realmente pasó con los APKs en 2026",
+      "subtitulo": "Y lo que llega a nivel global en enero de 2027.",
+      "estilo": "gancho",
+      "texto_subtitulo": "Hoy termina 2026, y en enero de 2027 cambian las reglas para instalar APKs fuera de tiendas oficiales.",
+      "texto_voz": "Hoy termina dos mil veintiséis... y en enero de dos mil veintisiete, cambian las reglas para instalar a pe kás fuera de tiendas oficiales.",
+      "duracion_segundos": 6.5,
+      "pausa_despues_segundos": 0.4
+    },
+    {
+      "id": "02_placeholder",
+      "capitulo": "PLANTILLA LISTA",
+      "titulo": "Esperando el guion definitivo",
+      "subtitulo": "Esta rama ya incluye las skills de Remotion, FFmpeg y el flujo en la nube.",
+      "puntos": [
+        "Soporte Edge-TTS automático en español",
+        "Soporte Kokoro-82M (Apache 2.0) en CPU",
+        "Soporte para audios propios estilo Loquendo"
+      ],
+      "estilo": "capitulo",
+      "texto_subtitulo": "A continuación definiremos el guion completo, las escenas exactas y la voz que prefieras para el documental.",
+      "duracion_segundos": 6.0,
+      "pausa_despues_segundos": 0.5
+    }
+  ]
+}

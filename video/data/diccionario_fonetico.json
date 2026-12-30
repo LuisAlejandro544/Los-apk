@@ -1,0 +1,23 @@
+{
+  "_comentario": "Diccionario fonético para que motores TTS y Loquendo pronuncien siglas y términos en inglés correctamente. El subtítulo en pantalla sigue usando texto_subtitulo sin modificar.",
+  "reemplazos": {
+    "APKs": "a pe kás",
+    "APK": "a pe ká",
+    "ADB": "a de bé",
+    "Shizuku": "shi su ku",
+    "sideloading": "said lou ding",
+    "Sideloading": "Said lou ding",
+    "Google Play Protect": "gúgol plei protéct",
+    "Play Protect": "plei protéct",
+    "Google Play": "gúgol plei",
+    "Google": "gúgol",
+    "F-Droid": "efe droid",
+    "YouTube": "yútub",
+    "DMA": "de eme a",
+    "API": "a pi",
+    "APIs": "a pis",
+    "root": "rut",
+    "open source": "oupen sors",
+    "Advanced Flow": "advánsd flou"
+  }
+}

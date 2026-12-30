@@ -1,0 +1,28 @@
+{
+  "name": "documental-video-pipeline",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pipeline modular de vídeo documental con Remotion, FFmpeg, Edge-TTS y soporte Kokoro/Loquendo.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "compositions": "remotion compositions src/index.ts",
+    "render:1080": "remotion render src/index.ts Documental out/documental_1080p.mp4 --codec=h264 --license-key=free-license",
+    "render:720": "remotion render src/index.ts Documental out/documental_720p.mp4 --codec=h264 --scale=0.6667 --license-key=free-license"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.553",
+    "@remotion/cli": "4.0.553",
+    "@remotion/google-fonts": "4.0.553",
+    "@remotion/media": "4.0.553",
+    "@remotion/transitions": "4.0.553",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "remotion": "4.0.553"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,8 +1,7 @@
 /**
  * Muestra capturas reales de la web con lenguaje visual de documental:
- * - Acercamiento real de cámara (zoom + paneo) directo al párrafo citado.
- * - Subrayado animado tipo marcador fluorescente sobre las coordenadas exactas.
- * - Sin barras gigantes ni estética de presentación automática.
+ * - Acercamiento real de cámara (zoom + paneo) con límites seguros para no recortar texto izquierdo.
+ * - Subrayado animado tipo marcador fluorescente sobre las coordenadas exactas verificadas.
  */
 import React from 'react';
 import {
@@ -17,9 +16,9 @@ import {
 import type { Escena } from '../types';
 
 const COLOR_MARCADOR: Record<string, string> = {
-  amarillo: 'rgba(250, 204, 21, 0.58)',
-  rojo: 'rgba(244, 63, 94, 0.42)',
-  cian: 'rgba(56, 189, 248, 0.46)',
+  amarillo: 'rgba(250, 204, 21, 0.56)',
+  rojo: 'rgba(244, 63, 94, 0.44)',
+  cian: 'rgba(56, 189, 248, 0.48)',
 };
 
 export const EscenaCapturaPro: React.FC<{ escena: Escena }> = ({ escena }) => {
@@ -41,22 +40,43 @@ export const EscenaCapturaPro: React.FC<{ escena: Escena }> = ({ escena }) => {
   // Dimensiones base de la captura encajada a 1680px de ancho dentro del lienzo 1920x1080
   const baseW = 1680;
   const baseH = baseW * (cap.alto_px / cap.ancho_px);
+  const scaledW = baseW * zoom;
+  const scaledH = baseH * zoom;
 
   // Micro deriva sutil orgánica estilo cámara en mano muy estabilizada
-  const derivaX = Math.sin(frame / 42) * 5;
-  const derivaY = Math.cos(frame / 51) * 4;
+  const derivaX = Math.sin(frame / 42) * 3.5;
+  const derivaY = Math.cos(frame / 51) * 3;
 
-  // Mover el punto (focoX, focoY) de la captura al centro visual de la pantalla (960, 500)
+  // Mover el punto (focoX, focoY) al centro visual de la pantalla (960, 505)
   const centroX = 960;
-  const centroY = 500;
-  const tx = centroX - focoX * baseW * zoom + derivaX;
-  const ty = centroY - focoY * baseH * zoom + derivaY;
+  const centroY = 505;
+  let tx = centroX - focoX * scaledW;
+  let ty = centroY - focoY * scaledH;
+
+  // Evitar recortar los bordes izquierdo/derecho cuando la página hace zoom
+  if (scaledW <= 1840) {
+    tx = (1920 - scaledW) / 2;
+  } else {
+    const minTx = 1920 - scaledW - 24;
+    const maxTx = 24;
+    tx = Math.max(minTx, Math.min(maxTx, tx));
+  }
+  if (scaledH <= 960) {
+    ty = (1080 - scaledH) / 2 - 20;
+  } else {
+    const minTy = 1080 - scaledH - 135;
+    const maxTy = 78;
+    ty = Math.max(minTy, Math.min(maxTy, ty));
+  }
+
+  tx += derivaX;
+  ty += derivaY;
 
   const tinte =
     cap.tinte === 'alerta'
-      ? 'rgba(127, 29, 29, 0.14)'
+      ? 'rgba(127, 29, 29, 0.12)'
       : cap.tinte === 'frio'
-        ? 'rgba(12, 74, 110, 0.12)'
+        ? 'rgba(12, 74, 110, 0.10)'
         : 'rgba(0,0,0,0)';
 
   return (
@@ -100,8 +120,8 @@ export const EscenaCapturaPro: React.FC<{ escena: Escena }> = ({ escena }) => {
             extrapolateLeft: 'clamp',
             extrapolateRight: 'clamp',
           });
-          const padX = baseW * 0.004;
-          const padY = baseH * 0.0022;
+          const padX = baseW * 0.0028;
+          const padY = baseH * 0.0014;
           return (
             <div
               key={`${i}-${r.x}-${r.y}`}
@@ -110,14 +130,12 @@ export const EscenaCapturaPro: React.FC<{ escena: Escena }> = ({ escena }) => {
                 left: r.x * baseW - padX,
                 top: r.y * baseH - padY,
                 width: r.w * baseW + padX * 2,
-                height: Math.max(r.h * baseH + padY * 2, 16),
+                height: r.h * baseH + padY * 2,
                 backgroundColor: COLOR_MARCADOR[r.color ?? 'amarillo'],
                 mixBlendMode: 'multiply',
                 borderRadius: 4,
                 transform: `scaleX(${prog})`,
                 transformOrigin: 'left center',
-                boxShadow:
-                  prog > 0.1 ? '0 0 0 1px rgba(0,0,0,0.06)' : 'none',
               }}
             />
           );
@@ -131,7 +149,7 @@ export const EscenaCapturaPro: React.FC<{ escena: Escena }> = ({ escena }) => {
       <AbsoluteFill
         style={{
           background:
-            'linear-gradient(180deg, rgba(6,8,12,0.72) 0%, rgba(6,8,12,0) 19%, rgba(6,8,12,0) 72%, rgba(6,8,12,0.84) 100%)',
+            'linear-gradient(180deg, rgba(6,8,12,0.72) 0%, rgba(6,8,12,0) 17%, rgba(6,8,12,0) 76%, rgba(6,8,12,0.84) 100%)',
           pointerEvents: 'none',
         }}
       />
@@ -140,21 +158,21 @@ export const EscenaCapturaPro: React.FC<{ escena: Escena }> = ({ escena }) => {
       <div
         style={{
           position: 'absolute',
-          top: 32,
+          top: 28,
           left: 44,
           display: 'flex',
           alignItems: 'center',
           gap: 12,
-          backgroundColor: 'rgba(10, 13, 20, 0.84)',
+          backgroundColor: 'rgba(10, 13, 20, 0.86)',
           borderLeft: '4px solid #FACC15',
-          padding: '9px 18px',
+          padding: '8px 18px',
           borderRadius: '0 8px 8px 0',
-          boxShadow: '0 10px 26px rgba(0,0,0,0.4)',
+          boxShadow: '0 10px 26px rgba(0,0,0,0.45)',
         }}
       >
         <span
           style={{
-            fontSize: 18,
+            fontSize: 17,
             fontWeight: 800,
             letterSpacing: '0.08em',
             textTransform: 'uppercase',
@@ -164,7 +182,7 @@ export const EscenaCapturaPro: React.FC<{ escena: Escena }> = ({ escena }) => {
           {escena.capitulo}
         </span>
         <span style={{ color: 'rgba(255,255,255,0.3)' }}>|</span>
-        <span style={{ fontSize: 18, fontWeight: 500, color: '#E2E8F0' }}>
+        <span style={{ fontSize: 17, fontWeight: 500, color: '#E2E8F0' }}>
           {cap.etiqueta_fuente}
         </span>
       </div>
@@ -174,12 +192,12 @@ export const EscenaCapturaPro: React.FC<{ escena: Escena }> = ({ escena }) => {
         <div
           style={{
             position: 'absolute',
-            top: 34,
+            top: 30,
             right: 44,
             fontSize: 15,
             fontFamily: 'ui-monospace, monospace',
-            color: 'rgba(226, 232, 240, 0.72)',
-            backgroundColor: 'rgba(10, 13, 20, 0.72)',
+            color: 'rgba(226, 232, 240, 0.78)',
+            backgroundColor: 'rgba(10, 13, 20, 0.76)',
             padding: '7px 14px',
             borderRadius: 6,
           }}

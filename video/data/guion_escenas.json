@@ -32,15 +32,29 @@
         "alto_px": 1500,
         "etiqueta_fuente": "Android Developers (ES)",
         "referencia": "developer.android.com/developer-verification",
-        "foco_x": 0.48,
+        "foco_x": 0.44,
         "foco_y_desde": 0.24,
         "foco_y_hasta": 0.44,
         "zoom_desde": 1.0,
-        "zoom_hasta": 1.38,
+        "zoom_hasta": 1.24,
         "tinte": "frio",
         "resaltados": [
-          { "x": 0.08, "y": 0.405, "w": 0.36, "h": 0.022, "color": "amarillo", "inicio_seg": 2.2 },
-          { "x": 0.47, "y": 0.448, "w": 0.22, "h": 0.018, "color": "rojo", "inicio_seg": 5.5 }
+          {
+            "x": 0.082,
+            "y": 0.406,
+            "w": 0.258,
+            "h": 0.017,
+            "color": "amarillo",
+            "inicio_seg": 2.2
+          },
+          {
+            "x": 0.082,
+            "y": 0.446,
+            "w": 0.432,
+            "h": 0.018,
+            "color": "rojo",
+            "inicio_seg": 5.5
+          }
         ]
       },
       "texto_subtitulo": "Todo explotó en agosto de 2025. Google anunció en su portal oficial la verificación obligatoria de desarrolladores: ya no bastaría con revisar Google Play, ahora cualquier creador que quiera distribuir APKs en teléfonos certificados debe registrar su identidad y firmar cada aplicación.",
@@ -113,17 +127,53 @@
         "alto_px": 1240,
         "etiqueta_fuente": "20minutos · Ciberseguridad",
         "referencia": "20minutos.es · Octubre 2026",
-        "foco_x": 0.48,
-        "foco_y_desde": 0.25,
-        "foco_y_hasta": 0.68,
+        "foco_x": 0.42,
+        "foco_y_desde": 0.2,
+        "foco_y_hasta": 0.72,
         "zoom_desde": 1.0,
-        "zoom_hasta": 1.38,
+        "zoom_hasta": 1.15,
         "tinte": "alerta",
         "resaltados": [
-          { "x": 0.725, "y": 0.056, "w": 0.23, "h": 0.036, "color": "rojo", "inicio_seg": 1.4 },
-          { "x": 0.37, "y": 0.635, "w": 0.39, "h": 0.021, "color": "amarillo", "inicio_seg": 4.2 },
-          { "x": 0.04, "y": 0.663, "w": 0.48, "h": 0.021, "color": "amarillo", "inicio_seg": 5.0 },
-          { "x": 0.145, "y": 0.818, "w": 0.69, "h": 0.021, "color": "cian", "inicio_seg": 8.6 }
+          {
+            "x": 0.724,
+            "y": 0.056,
+            "w": 0.228,
+            "h": 0.036,
+            "color": "rojo",
+            "inicio_seg": 1.4
+          },
+          {
+            "x": 0.365,
+            "y": 0.641,
+            "w": 0.268,
+            "h": 0.019,
+            "color": "amarillo",
+            "inicio_seg": 4.2
+          },
+          {
+            "x": 0.036,
+            "y": 0.663,
+            "w": 0.412,
+            "h": 0.02,
+            "color": "amarillo",
+            "inicio_seg": 5.0
+          },
+          {
+            "x": 0.105,
+            "y": 0.847,
+            "w": 0.52,
+            "h": 0.02,
+            "color": "cian",
+            "inicio_seg": 8.6
+          },
+          {
+            "x": 0.036,
+            "y": 0.875,
+            "w": 0.092,
+            "h": 0.02,
+            "color": "cian",
+            "inicio_seg": 9.3
+          }
         ]
       },
       "texto_subtitulo": "Y ni siquiera tienes que ir muy lejos. En plena Google Play Store se coló un clon falso de WhatsApp que superó las quinientas mil descargas, copiando ícono, capturas y saliendo como resultado patrocinado. ¡Y días antes pasó igual con un falso Google Chrome de más de cien mil descargas!",
@@ -169,11 +219,25 @@
         "foco_y_desde": 0.28,
         "foco_y_hasta": 0.19,
         "zoom_desde": 1.0,
-        "zoom_hasta": 1.32,
+        "zoom_hasta": 1.24,
         "tinte": "alerta",
         "resaltados": [
-          { "x": 0.425, "y": 0.105, "w": 0.38, "h": 0.050, "color": "rojo", "inicio_seg": 1.8 },
-          { "x": 0.17, "y": 0.160, "w": 0.295, "h": 0.050, "color": "amarillo", "inicio_seg": 3.5 }
+          {
+            "x": 0.435,
+            "y": 0.105,
+            "w": 0.37,
+            "h": 0.049,
+            "color": "rojo",
+            "inicio_seg": 1.8
+          },
+          {
+            "x": 0.165,
+            "y": 0.159,
+            "w": 0.285,
+            "h": 0.049,
+            "color": "amarillo",
+            "inicio_seg": 3.5
+          }
         ]
       },
       "texto_subtitulo": "Y si quieres un caso realmente fuerte para nunca olvidar: SpinOk. Un módulo espía disfrazado de minijuegos y premios que se coló en más de cien apps legítimas de Google Play y acumuló cuatrocientos veintiún millones de descargas. Podía espiar tu portapapeles, robar fotos, videos y hasta criptomonedas.",
@@ -215,16 +279,53 @@
         "alto_px": 900,
         "etiqueta_fuente": "Keep Android Open (ES)",
         "referencia": "keepandroidopen.org/es/",
-        "foco_x": 0.52,
+        "foco_x": 0.5,
         "foco_y_desde": 0.44,
         "foco_y_hasta": 0.68,
         "zoom_desde": 1.0,
-        "zoom_hasta": 1.24,
+        "zoom_hasta": 1.18,
         "tinte": "frio",
         "resaltados": [
-          { "x": 0.395, "y": 0.722, "w": 0.16, "h": 0.026, "color": "rojo", "inicio_seg": 2.4 },
-          { "x": 0.395, "y": 0.752, "w": 0.15, "h": 0.052, "color": "amarillo", "inicio_seg": 5.2 },
-          { "x": 0.665, "y": 0.722, "w": 0.22, "h": 0.052, "color": "cian", "inicio_seg": 8.0 }
+          {
+            "x": 0.394,
+            "y": 0.713,
+            "w": 0.15,
+            "h": 0.022,
+            "color": "rojo",
+            "inicio_seg": 2.4
+          },
+          {
+            "x": 0.517,
+            "y": 0.742,
+            "w": 0.044,
+            "h": 0.023,
+            "color": "amarillo",
+            "inicio_seg": 5.2
+          },
+          {
+            "x": 0.394,
+            "y": 0.772,
+            "w": 0.058,
+            "h": 0.023,
+            "color": "amarillo",
+            "inicio_seg": 5.7
+          },
+          {
+            "x": 0.668,
+            "y": 0.713,
+            "w": 0.208,
+            "h": 0.023,
+            "color": "cian",
+            "inicio_seg": 8.0
+          },
+          {
+            "x": 0.662,
+            "y": 0.742,
+            "w": 0.194,
+            "h": 0.023,
+            "color": "cian",
+            "inicio_seg": 8.6
+          }
         ]
       },
       "texto_subtitulo": "Por eso la comunidad estalló al instante. F-Droid calificó la medida como una amenaza existencial. Cory Doctorow bautizó este giro como Darth Android. Y la EFF advirtió que controlar quién instala apps abre una vía directa hacia la censura en Internet.",
@@ -257,6 +358,210 @@
       "texto_voz": "Así nació Kip Ándroid Óupen, respaldada por setenta y dos organizaciones de veintitrés países y más de cien mil firmas en Cheinch punto org. El mensaje fue brutalmente simple: tu teléfono está a punto de dejar de ser tuyo.",
       "duracion_segundos": 13,
       "pausa_despues_segundos": 0.3
+    },
+    {
+      "id": "10b_aptoide_historia_demanda",
+      "tipo": "captura_zoom",
+      "capitulo": "Aptoide vs. Google · 2014–2026",
+      "titulo": "La pelea que nunca terminó",
+      "estilo": "dato",
+      "transicion_entrada": "slide",
+      "sfx_inicio": "sfx/sfx_dun_dun_dun.wav",
+      "captura": {
+        "archivo": "capturas/es_12_aptoide_demanda.jpg",
+        "ancho_px": 1280,
+        "alto_px": 900,
+        "etiqueta_fuente": "DiarioBitcoin · Abril 2026",
+        "referencia": "diariobitcoin.com · 17 abr 2026",
+        "foco_x": 0.45,
+        "foco_y_desde": 0.24,
+        "foco_y_hasta": 0.78,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.18,
+        "tinte": "frio",
+        "resaltados": [
+          {
+            "x": 0.153,
+            "y": 0.742,
+            "w": 0.522,
+            "h": 0.025,
+            "color": "amarillo",
+            "inicio_seg": 2.4
+          },
+          {
+            "x": 0.153,
+            "y": 0.782,
+            "w": 0.168,
+            "h": 0.025,
+            "color": "rojo",
+            "inicio_seg": 5.8
+          },
+          {
+            "x": 0.37,
+            "y": 0.941,
+            "w": 0.278,
+            "h": 0.025,
+            "color": "cian",
+            "inicio_seg": 9.2
+          }
+        ]
+      },
+      "texto_subtitulo": "Y esta guerra no nació ayer. Desde 2014 Aptoide denunció a Google en Europa, y en 2018 ganó una cautelar en Portugal porque Play Protect la borraba sin aviso tras hacerle perder más de dos millones de usuarios. Ahora, en abril de 2026, Aptoide llevó la pelea a un tribunal federal de San Francisco acusando a Google de prácticas monopólicas.",
+      "texto_voz": "Y esta guerra no nació ayer. Desde dos mil catorce Aptóide denunció a Gúgol en Európa, y en dos mil dieciocho ganó una cautelar en Portugal porque Pléi Protéct la borraba sin aviso tras hacerle perder más de dos millones de usuarios. Ahora, en abril de dos mil veintiséis, Aptóide llevó la pelea a un tribunal federal de San Francisco acusando a Gúgol de prácticas monopólicas.",
+      "duracion_segundos": 21,
+      "pausa_despues_segundos": 0.3
+    },
+    {
+      "id": "10c_bruselas_dma_multa",
+      "tipo": "captura_zoom",
+      "capitulo": "Bruselas · Julio 2026",
+      "titulo": "Multas históricas y el efecto rebote",
+      "estilo": "dato",
+      "transicion_entrada": "slide",
+      "sfx_inicio": "sfx/sfx_vine_boom.wav",
+      "captura": {
+        "archivo": "capturas/es_13_bruselas_dma.jpg",
+        "ancho_px": 1280,
+        "alto_px": 900,
+        "etiqueta_fuente": "Comisión Europea (ES)",
+        "referencia": "ec.europa.eu · IP/26/1670 · 23 jul 2026",
+        "foco_x": 0.48,
+        "foco_y_desde": 0.22,
+        "foco_y_hasta": 0.66,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.2,
+        "tinte": "frio",
+        "resaltados": [
+          {
+            "x": 0.581,
+            "y": 0.622,
+            "w": 0.146,
+            "h": 0.025,
+            "color": "cian",
+            "inicio_seg": 3.5
+          },
+          {
+            "x": 0.417,
+            "y": 0.652,
+            "w": 0.142,
+            "h": 0.025,
+            "color": "rojo",
+            "inicio_seg": 6.4
+          },
+          {
+            "x": 0.663,
+            "y": 0.652,
+            "w": 0.145,
+            "h": 0.025,
+            "color": "amarillo",
+            "inicio_seg": 8.0
+          }
+        ]
+      },
+      "texto_subtitulo": "Mientras tanto, en Bruselas pasó algo clave. El 2 de julio de 2026 la justicia europea dejó firme la multa histórica de 4.125 millones de euros por Android. Y el 23 de julio sumó otros 890 millones bajo la Ley de Mercados Digitales: 460 por su buscador y 430 por Google Play. ¿Lo irónico? Al exigir apertura, Google usó el escudo de la seguridad para justificar su control global de identidad.",
+      "texto_voz": "Mientras tanto, en Bruselas pasó algo clave. El dos de julio de dos mil veintiséis la justicia europea dejó firme la multa histórica de cuatro mil ciento veinticinco millones de euros por Ándroid. Y el veintitrés de julio sumó otros ochocientos noventa millones bajo la Ley de Mercados Digitales: cuatrocientos sesenta por su buscador y cuatrocientos treinta por Gúgol Pléi. ¿Lo irónico? Al exigir apertura, Gúgol usó el escudo de la seguridad para justificar su control global de identidad.",
+      "duracion_segundos": 25,
+      "pausa_despues_segundos": 0.25
+    },
+    {
+      "id": "10d_meme_bruselas_pikachu",
+      "tipo": "meme_escena",
+      "capitulo": "Efecto rebote",
+      "titulo": "Cuando la apertura sale al revés",
+      "estilo": "dato",
+      "transicion_entrada": "corte",
+      "sfx_inicio": "sfx/sfx_bruh_horn.wav",
+      "meme": {
+        "archivo": "memes/meme_bruselas_pikachu.jpg",
+        "texto_arriba": "Bruselas obliga a Google a abrir Android y dejar competir tiendas",
+        "texto_abajo": "Google exige DNI y registro central para todos",
+        "sello": "SURPRISED",
+        "color_sello": "#38BDF8"
+      },
+      "texto_subtitulo": "O sea: Bruselas quiso quitarle poder a Google, y Google respondió poniéndose de portero oficial de todo Android con la excusa de protegernos. Por eso la FSFE y Keep Android Open llevaron las quejas de vuelta ante la Comisión Europea.",
+      "texto_voz": "O sea: Bruselas quiso quitarle poder a Gúgol, y Gúgol respondió poniéndose de portero oficial de todo Ándroid con la excusa de protegernos. Por eso la efe ese efe e y Kip Ándroid Óupen llevaron las quejas de vuelta ante la Comisión Europea.",
+      "duracion_segundos": 15,
+      "pausa_despues_segundos": 0.25
+    },
+    {
+      "id": "10e_aptoide_en_play_2026",
+      "tipo": "captura_zoom",
+      "capitulo": "Agosto 2026 · Giro histórico",
+      "titulo": "Aptoide entra a Google Play",
+      "estilo": "dato",
+      "transicion_entrada": "slide",
+      "sfx_inicio": "sfx/sfx_pop_3d.wav",
+      "captura": {
+        "archivo": "capturas/es_14_aptoide_play.jpg",
+        "ancho_px": 1280,
+        "alto_px": 900,
+        "etiqueta_fuente": "Pisapapeles · Agosto 2026",
+        "referencia": "pisapapeles.net · 10 ago 2026",
+        "foco_x": 0.48,
+        "foco_y_desde": 0.16,
+        "foco_y_hasta": 0.4,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.16,
+        "tinte": "neutro",
+        "resaltados": [
+          {
+            "x": 0.673,
+            "y": 0.198,
+            "w": 0.303,
+            "h": 0.027,
+            "color": "amarillo",
+            "inicio_seg": 2.0
+          },
+          {
+            "x": 0.025,
+            "y": 0.23,
+            "w": 0.07,
+            "h": 0.027,
+            "color": "amarillo",
+            "inicio_seg": 2.6
+          },
+          {
+            "x": 0.447,
+            "y": 0.345,
+            "w": 0.179,
+            "h": 0.026,
+            "color": "rojo",
+            "inicio_seg": 6.2
+          },
+          {
+            "x": 0.427,
+            "y": 0.399,
+            "w": 0.121,
+            "h": 0.026,
+            "color": "cian",
+            "inicio_seg": 9.8
+          }
+        ]
+      },
+      "texto_subtitulo": "Y aquí viene el giro más loco de 2026: en agosto, tras el fallo del caso Epic contra Google, Aptoide Games se convirtió en la primera tienda rival disponible dentro de Google Play en Estados Unidos. Eso sí: fuera de ahí, el resto del mundo seguimos dependiendo de los APKs.",
+      "texto_voz": "Y aquí viene el giro más loco de dos mil veintiséis: en agosto, tras el fallo del caso Épic contra Gúgol, Aptóide Guéims se convirtió en la primera tienda rival disponible dentro de Gúgol Pléi en Estados Unidos. Eso sí: fuera de ahí, el resto del mundo seguimos dependiendo de los a pe kás.",
+      "duracion_segundos": 17,
+      "pausa_despues_segundos": 0.25
+    },
+    {
+      "id": "10f_meme_aptoide_spiderman",
+      "tipo": "meme_escena",
+      "capitulo": "Plot twist 2026",
+      "titulo": "Rivales bajo el mismo techo",
+      "estilo": "dato",
+      "transicion_entrada": "corte",
+      "sfx_inicio": "sfx/sfx_vine_boom.wav",
+      "meme": {
+        "archivo": "memes/meme_aptoide_spiderman.jpg",
+        "texto_arriba": "Aptoide demandando a Google en la corte federal",
+        "texto_abajo": "Aptoide publicada dentro de Google Play",
+        "sello": "PLOT TWIST",
+        "color_sello": "#22C55E"
+      },
+      "texto_subtitulo": "Sí, en 2026 vivimos esto: Aptoide demandando a Google en San Francisco mientras Google la deja entrar por la puerta principal de Play Store en Estados Unidos.",
+      "texto_voz": "Sí, en dos mil veintiséis vivimos esto: Aptóide demandando a Gúgol en San Francisco mientras Gúgol la deja entrar por la puerta principal de Pléi Estor en Estados Unidos.",
+      "duracion_segundos": 11,
+      "pausa_despues_segundos": 0.25
     },
     {
       "id": "11_capitulo_flujo_avanzado",
@@ -297,15 +602,29 @@
         "alto_px": 860,
         "etiqueta_fuente": "Europa Press · Portaltic",
         "referencia": "europapress.es · 19 ago 2026",
-        "foco_x": 0.45,
+        "foco_x": 0.42,
         "foco_y_desde": 0.16,
         "foco_y_hasta": 0.78,
         "zoom_desde": 1.0,
-        "zoom_hasta": 1.28,
+        "zoom_hasta": 1.2,
         "tinte": "frio",
         "resaltados": [
-          { "x": 0.275, "y": 0.068, "w": 0.29, "h": 0.050, "color": "amarillo", "inicio_seg": 1.8 },
-          { "x": 0.29, "y": 0.885, "w": 0.16, "h": 0.024, "color": "cian", "inicio_seg": 6.5 }
+          {
+            "x": 0.298,
+            "y": 0.068,
+            "w": 0.236,
+            "h": 0.052,
+            "color": "amarillo",
+            "inicio_seg": 1.8
+          },
+          {
+            "x": 0.287,
+            "y": 0.892,
+            "w": 0.118,
+            "h": 0.024,
+            "color": "cian",
+            "inicio_seg": 6.5
+          }
         ]
       },
       "texto_subtitulo": "En agosto de 2026, Europa Press confirmó el despliegue oficial del Flujo Avanzado. Mishaal Rahman explicó que es solo para apps no registradas, y que la verificación obligatoria arrancó el treinta de septiembre en Brasil, Indonesia, Singapur y Tailandia rumbo al bloqueo global de 2027.",
@@ -327,16 +646,37 @@
         "alto_px": 900,
         "etiqueta_fuente": "Keep Android Open (ES)",
         "referencia": "Los 9 pasos del Flujo Avanzado",
-        "foco_x": 0.42,
+        "foco_x": 0.44,
         "foco_y_desde": 0.28,
         "foco_y_hasta": 0.62,
         "zoom_desde": 1.0,
-        "zoom_hasta": 1.38,
+        "zoom_hasta": 1.22,
         "tinte": "alerta",
         "resaltados": [
-          { "x": 0.135, "y": 0.068, "w": 0.56, "h": 0.042, "color": "amarillo", "inicio_seg": 1.6 },
-          { "x": 0.14, "y": 0.556, "w": 0.17, "h": 0.036, "color": "rojo", "inicio_seg": 5.2 },
-          { "x": 0.53, "y": 0.896, "w": 0.22, "h": 0.024, "color": "cian", "inicio_seg": 10.2 }
+          {
+            "x": 0.135,
+            "y": 0.068,
+            "w": 0.476,
+            "h": 0.04,
+            "color": "amarillo",
+            "inicio_seg": 1.6
+          },
+          {
+            "x": 0.184,
+            "y": 0.541,
+            "w": 0.112,
+            "h": 0.027,
+            "color": "rojo",
+            "inicio_seg": 5.2
+          },
+          {
+            "x": 0.58,
+            "y": 0.893,
+            "w": 0.187,
+            "h": 0.023,
+            "color": "cian",
+            "inicio_seg": 10.2
+          }
         ]
       },
       "texto_subtitulo": "Mira lo que te obligan a hacer: activar opciones de desarrollador tocando siete veces la compilación, ignorar pantallas de coacción, meter tu PIN, reiniciar el teléfono y esperar veinticuatro horas obligatorias. Y lo peor: todo corre dentro de los Servicios de Google Play, así que pueden endurecerlo cuando quieran.",
@@ -365,6 +705,58 @@
       "pausa_despues_segundos": 0.3
     },
     {
+      "id": "14b_restricciones_brasil_4_paises",
+      "tipo": "captura_zoom",
+      "capitulo": "30 de septiembre 2026 · Fase 1",
+      "titulo": "Cuando llegaron las restricciones",
+      "estilo": "alerta",
+      "transicion_entrada": "slide",
+      "sfx_inicio": "sfx/sfx_dun_dun_dun.wav",
+      "captura": {
+        "archivo": "capturas/es_15_paises_fase1.jpg",
+        "ancho_px": 1280,
+        "alto_px": 900,
+        "etiqueta_fuente": "Android Developers (ES)",
+        "referencia": "developer.android.com/guides · Fase 1",
+        "foco_x": 0.5,
+        "foco_y_desde": 0.46,
+        "foco_y_hasta": 0.78,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.18,
+        "tinte": "alerta",
+        "resaltados": [
+          {
+            "x": 0.326,
+            "y": 0.435,
+            "w": 0.155,
+            "h": 0.024,
+            "color": "amarillo",
+            "inicio_seg": 1.8
+          },
+          {
+            "x": 0.583,
+            "y": 0.461,
+            "w": 0.225,
+            "h": 0.024,
+            "color": "rojo",
+            "inicio_seg": 3.8
+          },
+          {
+            "x": 0.586,
+            "y": 0.968,
+            "w": 0.047,
+            "h": 0.024,
+            "color": "cian",
+            "inicio_seg": 11.5
+          }
+        ]
+      },
+      "texto_subtitulo": "Y así llegamos al 30 de septiembre de 2026, cuando arrancaron las restricciones reales en Brasil, Indonesia, Singapur y Tailandia. No fue casualidad: en varios de esos países Google ya había probado en 2024 su bloqueo contra fraudes de Play Protect. Esta primera fase cubrió las siete grandes tiendas —Google, Honor, OPPO, Samsung, Transsion, vivo y Xiaomi— antes de expandirse a todo el planeta en 2027.",
+      "texto_voz": "Y así llegamos al treinta de septiembre de dos mil veintiséis, cuando arrancaron las restricciones reales en Brasil, Indonesia, Singapur y Tailandia. No fue casualidad: en varios de esos países Gúgol ya había probado en dos mil veinticuatro su bloqueo contra fraudes de Pléi Protéct. Esta primera fase cubrió las siete grandes tiendas —Gúgol, Ónor, Ópo, Sámsung, Transíon, vivo y Shaómi— antes de expandirse a todo el planeta en dos mil veintisiete.",
+      "duracion_segundos": 23,
+      "pausa_despues_segundos": 0.3
+    },
+    {
       "id": "15_cierre_y_adelanto_shizuku",
       "tipo": "icono_3d_panel",
       "capitulo": "Próxima parte",
@@ -389,5 +781,6 @@
       "duracion_segundos": 15,
       "pausa_despues_segundos": 0.6
     }
-  ]
+  ],
+  "titulo": "Los APKs en Android (2025–2026): Aptoide, Bruselas, Fase 1 y el Flujo Avanzado"
 }

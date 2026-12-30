@@ -16,8 +16,11 @@ SFX_DIR = Path(__file__).resolve().parent.parent / "public" / "sfx"
 SR = 44100
 
 
-def guardar_wav(ruta: Path, muestras: list[float]) -> None:
+def guardar_wav(ruta: Path, muestras: list[float], respetar_existente: bool = False) -> None:
     ruta.parent.mkdir(parents=True, exist_ok=True)
+    if respetar_existente and ruta.exists() and ruta.stat().st_size > 1000:
+        print(f"  [conservado real] {ruta.name} ({ruta.stat().st_size} bytes)")
+        return
     with wave.open(str(ruta), "w") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
@@ -231,13 +234,13 @@ def generar_ambiente(dur: float = 24.0) -> list[float]:
 
 def main() -> None:
     guardar_wav(SFX_DIR / "sfx_boom.wav", generar_boom())
-    guardar_wav(SFX_DIR / "sfx_vine_boom.wav", generar_vine_boom())
-    guardar_wav(SFX_DIR / "sfx_bruh_horn.wav", generar_bruh_horn())
-    guardar_wav(SFX_DIR / "sfx_sad_trombone.wav", generar_sad_trombone())
+    guardar_wav(SFX_DIR / "sfx_vine_boom.wav", generar_vine_boom(), respetar_existente=True)
+    guardar_wav(SFX_DIR / "sfx_bruh_horn.wav", generar_bruh_horn(), respetar_existente=True)
+    guardar_wav(SFX_DIR / "sfx_sad_trombone.wav", generar_sad_trombone(), respetar_existente=True)
     guardar_wav(SFX_DIR / "sfx_pop_3d.wav", generar_pop_3d())
     guardar_wav(SFX_DIR / "sfx_tick_24h.wav", generar_tick_24h())
     guardar_wav(SFX_DIR / "sfx_whoosh.wav", generar_whoosh())
-    guardar_wav(SFX_DIR / "sfx_scratch.wav", generar_scratch())
+    guardar_wav(SFX_DIR / "sfx_scratch.wav", generar_scratch(), respetar_existente=True)
     guardar_wav(SFX_DIR / "sfx_marker.wav", generar_marker())
     guardar_wav(SFX_DIR / "musica_ambiente.wav", generar_ambiente())
     print(f"SFX documentales + meme generados en {SFX_DIR}")

@@ -40,7 +40,7 @@ on:
         description: 'Tag del Release en GitHub donde subir el MP4'
         required: false
         type: string
-        default: checkpoint-2-flujo-avanzado
+        default: checkpoint-1-2-aptoide-bruselas-v3
 
 permissions:
   contents: write
@@ -54,7 +54,7 @@ jobs:
       VOZ_ID: ${{ inputs.voz || 'es-MX-JorgeNeural' }}
       VELOCIDAD_VOZ: ${{ inputs.velocidad || '+6%' }}
       RESOLUCION_SALIDA: ${{ inputs.resolucion || '720p' }}
-      TAG_RELEASE: ${{ inputs.tag_release || 'checkpoint-2-flujo-avanzado' }}
+      TAG_RELEASE: ${{ inputs.tag_release || 'checkpoint-1-2-aptoide-bruselas-v3' }}
 
     steps:
       - name: Clonar repositorio
@@ -109,10 +109,10 @@ jobs:
           npx remotion render src/index.ts Documental out/documental_base_1080p.mp4 \
             --codec=h264 --concurrency=2 --license-key=free-license
           if [ "$RESOLUCION_SALIDA" = "720p" ]; then
-            ffmpeg -y -i out/documental_base_1080p.mp4 -vf scale=1280:720 -c:v libx264 -preset medium -crf 21 -c:a copy out/documental_checkpoint_1_y_2_720p.mp4
+            ffmpeg -y -i out/documental_base_1080p.mp4 -vf scale=1280:720 -c:v libx264 -preset medium -crf 21 -c:a copy out/documental_los_apks_v3_720p.mp4
             rm -f out/documental_base_1080p.mp4
           else
-            mv out/documental_base_1080p.mp4 out/documental_checkpoint_1_y_2_1080p.mp4
+            mv out/documental_base_1080p.mp4 out/documental_los_apks_v3_1080p.mp4
           fi
           ls -lh out/
 
@@ -132,7 +132,7 @@ jobs:
             gh release upload "$TAG_RELEASE" "$MP4_FILE" --clobber
           else
             gh release create "$TAG_RELEASE" "$MP4_FILE" \
-              --title "Documental 2026 — Checkpoint 1 + 2: Flujo Avanzado ($RESOLUCION_SALIDA)" \
-              --notes "Unión completa de Checkpoint 1 y 2: todas las capturas web en español con zoom y marcador, efecto pausa (CamScanner/Necro 100M+), clon falso patrocinado de WhatsApp (+500K) y Chrome (+100K), SpinOk (421M+), íconos 3D, memes con sonidos meme procedurales, reacciones de F-Droid/EFF/Darth Android y el Flujo Avanzado de 9 pasos y 24 horas." \
+              --title "Documental Los APKs (v3) — Aptoide, Bruselas, Fase 1 y Flujo Avanzado ($RESOLUCION_SALIDA)" \
+              --notes "Edición actualizada: resaltados corregidos y zoom sin recortes, memes reales y sonidos de memes reales (Vine Boom, Bruh, Sad Trombone, Record Scratch, Dun Dun Dun), Aptoide vs. Google 2014–2026 (demanda en EE. UU. y entrada a Google Play), Bruselas/DMA (€4.125M TJUE + €890M Comisión Europea), Flujo Avanzado de 9 pasos/24h y restricciones del 30 de septiembre de 2026 en Brasil, Indonesia, Singapur y Tailandia." \
               --target "$GITHUB_SHA"
           fi

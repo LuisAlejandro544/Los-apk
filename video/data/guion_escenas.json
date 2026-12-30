@@ -13,8 +13,8 @@
       "estilo": "gancho",
       "imagen_fondo": "arte/robot_encadenado.jpg",
       "sfx_inicio": "sfx/sfx_boom.wav",
-      "texto_subtitulo": "Ante todo, feliz Nochebuena si estás viendo esto en Año Viejo, o feliz Año Nuevo si ya pasó el primero de enero. Ponte cómodo, porque hoy repasamos cómo Google empezó a ponerle cadenas a los APKs en Android, los escándalos de su propia tienda y el polémico Flujo Avanzado.",
-      "texto_voz": "Ante todo, feliz Nochebuena si estás viendo esto en Año Viejo, o feliz Año Nuevo si ya pasó el primero de enero. Ponte cómodo, porque hoy repasamos cómo Gúgol empezó a ponerle cadenas a los a pe kás en Ándroid, los escándalos de su propia tienda y el polémico Flujo Avanzado.",
+      "texto_subtitulo": "Google empezó a ponerle cadenas a los APKs en Android… y tú sigues pagando el teléfono. Feliz Nochevieja si lo ves en Año Viejo, o feliz Año Nuevo si ya empezó 2027. Hoy repasamos cómo comenzó todo, los escándalos de Play Store y el polémico Flujo Avanzado.",
+      "texto_voz": "Gúgol empezó a ponerle cadenas a los a pe kás en ándroid… y tú sigues pagando el teléfono. Feliz Nochevieja si lo ves en Año Viejo, o feliz Año Nuevo si ya empezó dos mil veintisiete. Hoy repasamos cómo comenzó todo, los escándalos de Pléi Estor y el polémico Flujo Avanzado.",
       "duracion_segundos": 16,
       "pausa_despues_segundos": 0.35
     },
@@ -64,9 +64,9 @@
     },
     {
       "id": "03_argumento_50x_icono3d",
-      "tipo": "icono_3d_panel",
+      "tipo": "aduana_apk",
       "capitulo": "La justificación oficial",
-      "titulo": "“50 veces más malware”",
+      "titulo": "Control de aduana para APKs",
       "subtitulo": "Google comparó la medida con pedir identificación en un aeropuerto.",
       "estilo": "dato",
       "transicion_entrada": "slide",
@@ -111,7 +111,8 @@
       "texto_subtitulo": "Espera un segundo... Vaya, hasta Google sabe que en su tienda hay virus. Solo recuerda a CamScanner, una app legítima con más de cien millones de descargas en Play Store que coló el troyano Necro en millones de celulares.",
       "texto_voz": "Espera un segundo... Vaya, hasta Gúgol sabe que en su tienda hay virus. Solo recuerda a Cam Escáner, una app legítima con más de cien millones de descargas en Pléi Estor que coló el troyano Necro en millones de celulares.",
       "duracion_segundos": 13,
-      "pausa_despues_segundos": 0.3
+      "pausa_despues_segundos": 0.3,
+      "escudo_agrietado": true
     },
     {
       "id": "05_clon_whatsapp_patrocinado",
@@ -174,7 +175,8 @@
             "color": "cian",
             "inicio_seg": 9.3
           }
-        ]
+        ],
+        "overlay_grafico": "billetes_anuncio"
       },
       "texto_subtitulo": "Y ni siquiera tienes que ir muy lejos. En plena Google Play Store se coló un clon falso de WhatsApp que superó las quinientas mil descargas, copiando ícono, capturas y saliendo como resultado patrocinado. ¡Y días antes pasó igual con un falso Google Chrome de más de cien mil descargas!",
       "texto_voz": "Y ni siquiera tienes que ir muy lejos. En plena Gúgol Pléi Estor se coló un clon falso de Guatsap que superó las quinientas mil descargas, copiando ícono, capturas y saliendo como resultado patrocinado. ¡Y días antes pasó igual con un falso Gúgol Cróum de más de cien mil descargas!",
@@ -194,7 +196,12 @@
         "texto_arriba": "Google revisando tu APK de código abierto",
         "texto_abajo": "Mientras los anuncios falsos entran por la puerta VIP",
         "sello": "PLAY STORE VIP",
-        "color_sello": "#22C55E"
+        "color_sello": "#22C55E",
+        "duracion_meme_seg": 4.2,
+        "dato_clave": "Doble estándar en Play Store",
+        "titulo_remate": "Si pagas anuncio, entras con alfombra verde",
+        "subtitulo_remate": "Clones falsos patrocinados de WhatsApp (+500K) y Chrome (+100K) pasaron el filtro oficial.",
+        "captura_apoyo": "capturas/es_06_whatsapp_clon.jpg"
       },
       "texto_subtitulo": "Básicamente, revisan con lupa hasta la app de código abierto que hiciste en tu cuarto, mientras los clones que pagan anuncio patrocinado entran de gala con alfombra verde y sin que nadie les pida boleto.",
       "texto_voz": "Básicamente, revisan con lupa hasta la app de código abierto que hiciste en tu cuarto, mientras los clones que pagan anuncio patrocinado entran de gala con alfombra verde y sin que nadie les pida boleto.",
@@ -258,7 +265,12 @@
         "texto_arriba": "421 millones de descargas con spyware en Play Store",
         "texto_abajo": "“Tranquilos, prohibiremos los APKs externos”",
         "sello": "TODO BIEN",
-        "color_sello": "#F97316"
+        "color_sello": "#F97316",
+        "duracion_meme_seg": 4.0,
+        "dato_clave": "SpinOk · 421M descargas",
+        "titulo_remate": "El problema estaba dentro de su propia tienda",
+        "subtitulo_remate": "En lugar de endurecer sus librerías y anuncios, cerraron el grifo a los APKs externos.",
+        "captura_apoyo": "capturas/es_07_spinok_xataka.jpg"
       },
       "texto_subtitulo": "Cuatrocientos veintiún millones de infecciones después en su propia tienda, la solución de Google no fue arreglar sus anuncios ni sus librerías de terceros... fue cerrar el grifo de los APKs externos.",
       "texto_voz": "Cuatrocientos veintiún millones de infecciones después en su propia tienda, la solución de Gúgol no fue arreglar sus anuncios ni sus librerías de terceros... fue cerrar el grifo de los a pe kás externos.",
@@ -267,7 +279,7 @@
     },
     {
       "id": "09_reacciones_es",
-      "tipo": "captura_zoom",
+      "tipo": "reaccion_muro",
       "capitulo": "La comunidad estalla",
       "titulo": "F-Droid, EFF y “Darth Android”",
       "estilo": "dato",
@@ -331,7 +343,31 @@
       "texto_subtitulo": "Por eso la comunidad estalló al instante. F-Droid calificó la medida como una amenaza existencial. Cory Doctorow bautizó este giro como Darth Android. Y la EFF advirtió que controlar quién instala apps abre una vía directa hacia la censura en Internet.",
       "texto_voz": "Por eso la comunidad estalló al instante. efe droid calificó la medida como una amenaza existencial. Cori Dóctorou bautizó este giro como Darz Ándroid. Y la e efe efe advirtió que controlar quién instala apps abre una vía directa hacia la censura en Internet.",
       "duracion_segundos": 15,
-      "pausa_despues_segundos": 0.25
+      "pausa_despues_segundos": 0.25,
+      "darth_android": true,
+      "citas": [
+        {
+          "autor": "F-Droid",
+          "rol": "Tienda libre y open source",
+          "frase": "Una amenaza existencial para las tiendas alternativas y el software libre.",
+          "acento": "#38BDF8",
+          "inicio_seg": 1.2
+        },
+        {
+          "autor": "Cory Doctorow",
+          "rol": "Escritor y activista digital",
+          "frase": "El giro hacia “Darth Android”: pedir permiso para usar tu propio equipo.",
+          "acento": "#FB7185",
+          "inicio_seg": 4.0
+        },
+        {
+          "autor": "EFF",
+          "rol": "Electronic Frontier Foundation",
+          "frase": "Controlar quién instala apps abre una vía directa hacia la censura en Internet.",
+          "acento": "#FACC15",
+          "inicio_seg": 7.0
+        }
+      ]
     },
     {
       "id": "10_keepandroidopen_es",
@@ -352,7 +388,25 @@
         "foco_y_hasta": 0.66,
         "zoom_desde": 1.0,
         "zoom_hasta": 1.18,
-        "tinte": "neutro"
+        "tinte": "neutro",
+        "overlay_grafico": "barra_stats",
+        "stats": [
+          {
+            "valor": "72+",
+            "etiqueta": "Organizaciones",
+            "color": "#FB7185"
+          },
+          {
+            "valor": "23",
+            "etiqueta": "Países unidos",
+            "color": "#FACC15"
+          },
+          {
+            "valor": "+100K",
+            "etiqueta": "Firmas Change.org",
+            "color": "#38BDF8"
+          }
+        ]
       },
       "texto_subtitulo": "Así nació Keep Android Open, respaldada por setenta y dos organizaciones de veintitrés países y más de cien mil firmas en Change.org. El mensaje fue brutalmente simple: tu teléfono está a punto de dejar de ser tuyo.",
       "texto_voz": "Así nació Kip Ándroid Óupen, respaldada por setenta y dos organizaciones de veintitrés países y más de cien mil firmas en Cheinch punto org. El mensaje fue brutalmente simple: tu teléfono está a punto de dejar de ser tuyo.",
@@ -360,13 +414,44 @@
       "pausa_despues_segundos": 0.3
     },
     {
-      "id": "10b_aptoide_historia_demanda",
-      "tipo": "captura_zoom",
+      "id": "10b_aptoide_timeline",
+      "tipo": "timeline",
       "capitulo": "Aptoide vs. Google · 2014–2026",
-      "titulo": "La pelea que nunca terminó",
+      "titulo": "12 años de guerra abierta",
       "estilo": "dato",
       "transicion_entrada": "slide",
       "sfx_inicio": "sfx/sfx_dun_dun_dun.wav",
+      "hitos": [
+        {
+          "fecha": "2014",
+          "titulo": "Primera denuncia en Europa",
+          "detalle": "Aptoide acusa a Google de abuso de posición dominante en Android."
+        },
+        {
+          "fecha": "2018",
+          "titulo": "Cautelar en Portugal",
+          "detalle": "Play Protect borraba Aptoide sin aviso (+2M de usuarios perdidos)."
+        },
+        {
+          "fecha": "Abr 2026",
+          "titulo": "Demanda en San Francisco",
+          "detalle": "Aptoide lleva el caso a un tribunal federal de EE. UU.",
+          "activo": true
+        }
+      ],
+      "texto_subtitulo": "Y esta guerra no nació ayer. Desde 2014 Aptoide denunció a Google en Europa, y en 2018 ganó una cautelar en Portugal porque Play Protect la borraba sin aviso tras hacerle perder más de dos millones de usuarios.",
+      "texto_voz": "Y esta guerra no nació ayer. Desde dos mil catorce Aptóide denunció a Gúgol en Europa, y en dos mil dieciocho ganó una cautelar en Portugal porque Pléi Protect la borraba sin aviso tras hacerle perder más de dos millones de usuarios.",
+      "duracion_segundos": 12,
+      "pausa_despues_segundos": 0.25
+    },
+    {
+      "id": "10b2_aptoide_demanda_cap",
+      "tipo": "captura_zoom",
+      "capitulo": "Abril 2026 · San Francisco",
+      "titulo": "La pelea llega a EE. UU.",
+      "estilo": "alerta",
+      "transicion_entrada": "fade",
+      "sfx_inicio": "sfx/sfx_whoosh.wav",
       "captura": {
         "archivo": "capturas/es_12_aptoide_demanda.jpg",
         "ancho_px": 1280,
@@ -374,8 +459,8 @@
         "etiqueta_fuente": "DiarioBitcoin · Abril 2026",
         "referencia": "diariobitcoin.com · 17 abr 2026",
         "foco_x": 0.45,
-        "foco_y_desde": 0.24,
-        "foco_y_hasta": 0.78,
+        "foco_y_desde": 0.2,
+        "foco_y_hasta": 0.72,
         "zoom_desde": 1.0,
         "zoom_hasta": 1.18,
         "tinte": "frio",
@@ -386,7 +471,7 @@
             "w": 0.522,
             "h": 0.025,
             "color": "amarillo",
-            "inicio_seg": 2.4
+            "inicio_seg": 0.96
           },
           {
             "x": 0.153,
@@ -394,7 +479,7 @@
             "w": 0.168,
             "h": 0.025,
             "color": "rojo",
-            "inicio_seg": 5.8
+            "inicio_seg": 2.32
           },
           {
             "x": 0.37,
@@ -402,21 +487,21 @@
             "w": 0.278,
             "h": 0.025,
             "color": "cian",
-            "inicio_seg": 9.2
+            "inicio_seg": 3.68
           }
         ]
       },
-      "texto_subtitulo": "Y esta guerra no nació ayer. Desde 2014 Aptoide denunció a Google en Europa, y en 2018 ganó una cautelar en Portugal porque Play Protect la borraba sin aviso tras hacerle perder más de dos millones de usuarios. Ahora, en abril de 2026, Aptoide llevó la pelea a un tribunal federal de San Francisco acusando a Google de prácticas monopólicas.",
-      "texto_voz": "Y esta guerra no nació ayer. Desde dos mil catorce Aptóide denunció a Gúgol en Európa, y en dos mil dieciocho ganó una cautelar en Portugal porque Pléi Protéct la borraba sin aviso tras hacerle perder más de dos millones de usuarios. Ahora, en abril de dos mil veintiséis, Aptóide llevó la pelea a un tribunal federal de San Francisco acusando a Gúgol de prácticas monopólicas.",
-      "duracion_segundos": 21,
-      "pausa_despues_segundos": 0.3
+      "texto_subtitulo": "Ahora, en abril de 2026, Aptoide llevó la pelea a un tribunal federal de San Francisco acusando a Google de prácticas monopólicas.",
+      "texto_voz": "Ahora, en abril de dos mil veintiséis, Aptóide llevó la pelea a un tribunal federal de San Francisco acusando a Gúgol de prácticas monopólicas.",
+      "duracion_segundos": 8.5,
+      "pausa_despues_segundos": 0.25
     },
     {
       "id": "10c_bruselas_dma_multa",
       "tipo": "captura_zoom",
       "capitulo": "Bruselas · Julio 2026",
-      "titulo": "Multas históricas y el efecto rebote",
-      "estilo": "dato",
+      "titulo": "Sanciones históricas en Europa",
+      "estilo": "alerta",
       "transicion_entrada": "slide",
       "sfx_inicio": "sfx/sfx_vine_boom.wav",
       "captura": {
@@ -438,7 +523,7 @@
             "w": 0.146,
             "h": 0.025,
             "color": "cian",
-            "inicio_seg": 3.5
+            "inicio_seg": 1.57
           },
           {
             "x": 0.417,
@@ -446,7 +531,7 @@
             "w": 0.142,
             "h": 0.025,
             "color": "rojo",
-            "inicio_seg": 6.4
+            "inicio_seg": 2.88
           },
           {
             "x": 0.663,
@@ -454,13 +539,26 @@
             "w": 0.145,
             "h": 0.025,
             "color": "amarillo",
-            "inicio_seg": 8.0
+            "inicio_seg": 3.6
           }
         ]
       },
-      "texto_subtitulo": "Mientras tanto, en Bruselas pasó algo clave. El 2 de julio de 2026 la justicia europea dejó firme la multa histórica de 4.125 millones de euros por Android. Y el 23 de julio sumó otros 890 millones bajo la Ley de Mercados Digitales: 460 por su buscador y 430 por Google Play. ¿Lo irónico? Al exigir apertura, Google usó el escudo de la seguridad para justificar su control global de identidad.",
-      "texto_voz": "Mientras tanto, en Bruselas pasó algo clave. El dos de julio de dos mil veintiséis la justicia europea dejó firme la multa histórica de cuatro mil ciento veinticinco millones de euros por Ándroid. Y el veintitrés de julio sumó otros ochocientos noventa millones bajo la Ley de Mercados Digitales: cuatrocientos sesenta por su buscador y cuatrocientos treinta por Gúgol Pléi. ¿Lo irónico? Al exigir apertura, Gúgol usó el escudo de la seguridad para justificar su control global de identidad.",
-      "duracion_segundos": 25,
+      "texto_subtitulo": "Mientras tanto, en Bruselas pasó algo clave. El 2 de julio de 2026 la justicia europea dejó firme la multa histórica de 4.125 millones de euros por Android.",
+      "texto_voz": "Mientras tanto, en Bruselas pasó algo clave. El dos de julio de dos mil veintiséis la justicia europea dejó firme la multa histórica de cuatro mil ciento veinticinco millones de euros por Ándroid.",
+      "duracion_segundos": 10.5,
+      "pausa_despues_segundos": 0.25
+    },
+    {
+      "id": "10c2_bruselas_contadores",
+      "tipo": "multas_dma",
+      "capitulo": "Bruselas · DMA + TJUE",
+      "titulo": "€5.015M en multas acumuladas",
+      "estilo": "dato",
+      "transicion_entrada": "fade",
+      "sfx_inicio": "sfx/sfx_pop_3d.wav",
+      "texto_subtitulo": "Y el 23 de julio sumó otros 890 millones bajo la Ley de Mercados Digitales: 460 por su buscador y 430 por Google Play. ¿Lo irónico? Al exigir apertura, Google usó el escudo de la seguridad para justificar su control global de identidad.",
+      "texto_voz": "Y el veintitrés de julio sumó otros ochocientos noventa millones bajo la Ley de Mercados Digitales: cuatrocientos sesenta por su buscador y cuatrocientos treinta por Gúgol Pléi. ¿Lo irónico? Al exigir apertura, Gúgol usó el escudo de la seguridad para justificar su control global de identidad.",
+      "duracion_segundos": 14.5,
       "pausa_despues_segundos": 0.25
     },
     {
@@ -476,7 +574,12 @@
         "texto_arriba": "Bruselas obliga a Google a abrir Android y dejar competir tiendas",
         "texto_abajo": "Google exige DNI y registro central para todos",
         "sello": "SURPRISED",
-        "color_sello": "#38BDF8"
+        "color_sello": "#38BDF8",
+        "duracion_meme_seg": 4.2,
+        "dato_clave": "Efecto rebote · UE / DMA",
+        "titulo_remate": "Bruselas pidió apertura; Google se puso de portero",
+        "subtitulo_remate": "FSFE y Keep Android Open llevaron las quejas de vuelta ante la Comisión Europea.",
+        "captura_apoyo": "capturas/es_13_bruselas_dma.jpg"
       },
       "texto_subtitulo": "O sea: Bruselas quiso quitarle poder a Google, y Google respondió poniéndose de portero oficial de todo Android con la excusa de protegernos. Por eso la FSFE y Keep Android Open llevaron las quejas de vuelta ante la Comisión Europea.",
       "texto_voz": "O sea: Bruselas quiso quitarle poder a Gúgol, y Gúgol respondió poniéndose de portero oficial de todo Ándroid con la excusa de protegernos. Por eso la efe ese efe e y Kip Ándroid Óupen llevaron las quejas de vuelta ante la Comisión Europea.",
@@ -556,7 +659,12 @@
         "texto_arriba": "Aptoide demandando a Google en la corte federal",
         "texto_abajo": "Aptoide publicada dentro de Google Play",
         "sello": "PLOT TWIST",
-        "color_sello": "#22C55E"
+        "color_sello": "#22C55E",
+        "duracion_meme_seg": 4.0,
+        "dato_clave": "Paradoja 2026",
+        "titulo_remate": "Demandante en tribunales, socia dentro de Play Store",
+        "subtitulo_remate": "Aptoide Games entró a Play Store en EE. UU. mientras seguía litigando en San Francisco.",
+        "captura_apoyo": "capturas/es_14_aptoide_play.jpg"
       },
       "texto_subtitulo": "Sí, en 2026 vivimos esto: Aptoide demandando a Google en San Francisco mientras Google la deja entrar por la puerta principal de Play Store en Estados Unidos.",
       "texto_voz": "Sí, en dos mil veintiséis vivimos esto: Aptóide demandando a Gúgol en San Francisco mientras Gúgol la deja entrar por la puerta principal de Pléi Estor en Estados Unidos.",
@@ -634,12 +742,25 @@
     },
     {
       "id": "13_puerta_trampa_9_pasos",
-      "tipo": "captura_zoom",
+      "tipo": "flujo_9_pasos",
       "capitulo": "Así funciona realmente",
       "titulo": "Una puerta trampa de 9 pasos",
       "estilo": "alerta",
       "transicion_entrada": "fade",
       "sfx_inicio": "sfx/sfx_tick_24h.wav",
+      "texto_subtitulo": "Mira lo que te obligan a hacer: activar opciones de desarrollador tocando siete veces la compilación, ignorar pantallas de coacción, meter tu PIN, reiniciar el teléfono y esperar veinticuatro horas obligatorias.",
+      "texto_voz": "Mira lo que te obligan a hacer: activar opciones de desarrollador tocando siete veces la compilación, ignorar pantallas de coacción, meter tu pin, reiniciar el teléfono y esperar veinticuatro horas obligatorias.",
+      "duracion_segundos": 11.5,
+      "pausa_despues_segundos": 0.2
+    },
+    {
+      "id": "13b_play_services_cap",
+      "tipo": "captura_zoom",
+      "capitulo": "El control central",
+      "titulo": "Dentro de Google Play Services",
+      "estilo": "alerta",
+      "transicion_entrada": "fade",
+      "sfx_inicio": "sfx/sfx_whoosh.wav",
       "captura": {
         "archivo": "capturas/es_10_kao_trampa.jpg",
         "ancho_px": 1440,
@@ -647,41 +768,25 @@
         "etiqueta_fuente": "Keep Android Open (ES)",
         "referencia": "Los 9 pasos del Flujo Avanzado",
         "foco_x": 0.44,
-        "foco_y_desde": 0.28,
-        "foco_y_hasta": 0.62,
+        "foco_y_desde": 0.52,
+        "foco_y_hasta": 0.88,
         "zoom_desde": 1.0,
         "zoom_hasta": 1.22,
         "tinte": "alerta",
         "resaltados": [
-          {
-            "x": 0.135,
-            "y": 0.068,
-            "w": 0.476,
-            "h": 0.04,
-            "color": "amarillo",
-            "inicio_seg": 1.6
-          },
-          {
-            "x": 0.184,
-            "y": 0.541,
-            "w": 0.112,
-            "h": 0.027,
-            "color": "rojo",
-            "inicio_seg": 5.2
-          },
           {
             "x": 0.58,
             "y": 0.893,
             "w": 0.187,
             "h": 0.023,
             "color": "cian",
-            "inicio_seg": 10.2
+            "inicio_seg": 1.0
           }
         ]
       },
-      "texto_subtitulo": "Mira lo que te obligan a hacer: activar opciones de desarrollador tocando siete veces la compilación, ignorar pantallas de coacción, meter tu PIN, reiniciar el teléfono y esperar veinticuatro horas obligatorias. Y lo peor: todo corre dentro de los Servicios de Google Play, así que pueden endurecerlo cuando quieran.",
-      "texto_voz": "Mira lo que te obligan a hacer: activar opciones de desarrollador tocando siete veces la compilación, ignorar pantallas de coacción, meter tu pin, reiniciar el teléfono y esperar veinticuatro horas obligatorias. Y lo peor: todo corre dentro de los Servicios de Gúgol Pléi, así que pueden endurecerlo cuando quieran.",
-      "duracion_segundos": 17,
+      "texto_subtitulo": "Y lo peor: todo corre dentro de los Servicios de Google Play, así que pueden endurecerlo cuando quieran.",
+      "texto_voz": "Y lo peor: todo corre dentro de los Servicios de Gúgol Pléi, así que pueden endurecerlo cuando quieran.",
+      "duracion_segundos": 6.0,
       "pausa_despues_segundos": 0.25
     },
     {
@@ -697,7 +802,12 @@
         "texto_arriba": "Yo tras activar el flujo avanzado en mi propio celular",
         "texto_abajo": "Esperando 24 horas para instalar una app",
         "sello": "MODO 24H...",
-        "color_sello": "#FACC15"
+        "color_sello": "#FACC15",
+        "duracion_meme_seg": 4.2,
+        "dato_clave": "Excepción clave",
+        "titulo_remate": "24 horas de espera gráfica… pero ADB sigue libre",
+        "subtitulo_remate": "Las instalaciones enviadas por Android Debug Bridge saltan la cuenta regresiva.",
+        "captura_apoyo": "capturas/es_10_kao_trampa.jpg"
       },
       "texto_subtitulo": "Literalmente así te ves esperando un día entero en tu propia casa solo para que Google te dé permiso de instalar un APK en un teléfono que tú pagaste. Ah, eso sí: el comando ADB sigue funcionando sin espera.",
       "texto_voz": "Literalmente así te ves esperando un día entero en tu propia casa solo para que Gúgol te dé permiso de instalar un a pe ká en un teléfono que tú pagaste. Ah, eso sí: el comando a de be sigue funcionando sin espera.",
@@ -731,7 +841,7 @@
             "w": 0.155,
             "h": 0.024,
             "color": "amarillo",
-            "inicio_seg": 1.8
+            "inicio_seg": 0.8
           },
           {
             "x": 0.583,
@@ -739,7 +849,7 @@
             "w": 0.225,
             "h": 0.024,
             "color": "rojo",
-            "inicio_seg": 3.8
+            "inicio_seg": 1.52
           },
           {
             "x": 0.586,
@@ -747,14 +857,27 @@
             "w": 0.047,
             "h": 0.024,
             "color": "cian",
-            "inicio_seg": 11.5
+            "inicio_seg": 4.6
           }
         ]
       },
-      "texto_subtitulo": "Y así llegamos al 30 de septiembre de 2026, cuando arrancaron las restricciones reales en Brasil, Indonesia, Singapur y Tailandia. No fue casualidad: en varios de esos países Google ya había probado en 2024 su bloqueo contra fraudes de Play Protect. Esta primera fase cubrió las siete grandes tiendas —Google, Honor, OPPO, Samsung, Transsion, vivo y Xiaomi— antes de expandirse a todo el planeta en 2027.",
-      "texto_voz": "Y así llegamos al treinta de septiembre de dos mil veintiséis, cuando arrancaron las restricciones reales en Brasil, Indonesia, Singapur y Tailandia. No fue casualidad: en varios de esos países Gúgol ya había probado en dos mil veinticuatro su bloqueo contra fraudes de Pléi Protéct. Esta primera fase cubrió las siete grandes tiendas —Gúgol, Ónor, Ópo, Sámsung, Transíon, vivo y Shaómi— antes de expandirse a todo el planeta en dos mil veintisiete.",
-      "duracion_segundos": 23,
-      "pausa_despues_segundos": 0.3
+      "texto_subtitulo": "Y así llegamos al 30 de septiembre de 2026, cuando arrancaron las restricciones reales en Brasil, Indonesia, Singapur y Tailandia.",
+      "texto_voz": "Y así llegamos al treinta de septiembre de dos mil veintiséis, cuando arrancaron las restricciones reales en Brasil, Indonesia, Singapur y Tailandia.",
+      "duracion_segundos": 9.0,
+      "pausa_despues_segundos": 0.25
+    },
+    {
+      "id": "14b2_fase1_mapa_tiendas",
+      "tipo": "fase1_paises",
+      "capitulo": "Fase 1 · Alcance real",
+      "titulo": "4 países piloto · 7 grandes tiendas",
+      "estilo": "alerta",
+      "transicion_entrada": "fade",
+      "sfx_inicio": "sfx/sfx_pop_3d.wav",
+      "texto_subtitulo": "No fue casualidad: en varios de esos países Google ya había probado en 2024 su bloqueo contra fraudes de Play Protect. Esta primera fase cubrió las siete grandes tiendas —Google, Honor, OPPO, Samsung, Transsion, vivo y Xiaomi— antes de expandirse a todo el planeta en 2027.",
+      "texto_voz": "No fue casualidad: en varios de esos países Gúgol ya había probado en dos mil veinticuatro su bloqueo contra fraudes de Pléi Protect. Esta primera fase cubrió las siete grandes tiendas —Gúgol, Ónor, Ópo, Sámsung, Transíon, vivo y Shaómi— antes de expandirse a todo el planeta en dos mil veintisiete.",
+      "duracion_segundos": 14.5,
+      "pausa_despues_segundos": 0.25
     },
     {
       "id": "15_cierre_y_adelanto_shizuku",
@@ -782,5 +905,5 @@
       "pausa_despues_segundos": 0.6
     }
   ],
-  "titulo": "Los APKs en Android (2025–2026): Aptoide, Bruselas, Fase 1 y el Flujo Avanzado"
+  "titulo": "Los APKs en Android (v4): Ritmo YouTube, Motion Graphics, Aptoide, Bruselas y Fase 1"
 }

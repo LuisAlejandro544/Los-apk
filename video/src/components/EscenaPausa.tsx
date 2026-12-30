@@ -157,6 +157,57 @@ export const EscenaPausa: React.FC<{ escena: Escena }> = ({ escena }) => {
         </span>
       </div>
 
+      {/* Escudo de Play Protect agrietado (animación satírica editorial) */}
+      {escena.escudo_agrietado ? (() => {
+        const shieldPop = spring({ frame: Math.max(frame - 14, 0), fps, config: { damping: 11, stiffness: 160 } });
+        const crackProg = interpolate(frame, [26, 48], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        return (
+          <div
+            style={{
+              position: 'absolute',
+              top: 68,
+              right: 78,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              transform: `rotate(8deg) scale(${interpolate(shieldPop, [0, 1], [0.4, 1])})`,
+              opacity: shieldPop,
+              filter: 'drop-shadow(0 16px 32px rgba(0,0,0,0.8))',
+            }}
+          >
+            <svg width="146" height="164" viewBox="0 0 120 136" fill="none">
+              <path d="M60 6 L12 24 V66 C12 96 34 118 60 130 C86 118 108 96 108 66 V24 L60 6 Z" fill="#0f172a" stroke="#10B981" strokeWidth="6" />
+              <path d="M40 66 L54 80 L82 48" stroke="#10B981" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" opacity="0.45" />
+              {/* Grieta animada roja */}
+              <path
+                d="M66 10 L54 44 L70 58 L48 92 L62 124"
+                stroke="#F43F5E"
+                strokeWidth="6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray="160"
+                strokeDashoffset={160 * (1 - crackProg)}
+              />
+            </svg>
+            <span
+              style={{
+                marginTop: -6,
+                backgroundColor: '#F43F5E',
+                color: '#FFFFFF',
+                fontSize: 15,
+                fontWeight: 900,
+                letterSpacing: '0.08em',
+                padding: '5px 12px',
+                borderRadius: 6,
+                textTransform: 'uppercase',
+              }}
+            >
+              Play Protect FAIL
+            </span>
+          </div>
+        );
+      })() : null}
+
       {/* Frase de remate exacta solicitada por el usuario */}
       <div
         style={{

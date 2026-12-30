@@ -1,7 +1,8 @@
 /**
- * Escena cómica estilo meme de YouTube con plantillas REALES:
- * - Fondo desenfocado oscuro del mismo meme para llenar 16:9 sin recortar el meme real.
- * - Entrada con rebote, micro temblor estilo vine boom, textos clásicos con contorno negro y sello.
+ * Escena cómica estilo YouTube con plantillas REALES y duración óptima:
+ * - Muestra el meme completo con rebote, temblor y sello solo durante `duracion_meme_seg` (default 4.2 s).
+ * - Luego corta automáticamente a una tarjeta editorial oscura con el remate/dato clave
+ *   para no estirar la misma imagen 11–15 segundos y mantener la retención.
  */
 import React from 'react';
 import {
@@ -20,29 +21,108 @@ export const EscenaMeme: React.FC<{ escena: Escena }> = ({ escena }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const m = escena.meme;
+  const colorSello = m?.color_sello ?? '#FACC15';
+  const ruta = m?.archivo ?? 'memes/meme_todo_bien_fuego.jpg';
+  const limiteMemeFrames = Math.round((m?.duracion_meme_seg ?? 4.2) * fps);
+  const enRemateEditorial = frame >= limiteMemeFrames && Boolean(m?.titulo_remate);
+
+  if (enRemateEditorial) {
+    const fRel = frame - limiteMemeFrames;
+    const enter = spring({ frame: fRel, fps, config: { damping: 14, stiffness: 135 } });
+    const bgRuta = m?.captura_apoyo ?? ruta;
+    return (
+      <AbsoluteFill
+        style={{
+          backgroundColor: '#070a10',
+          fontFamily: 'system-ui, -apple-system, sans-serif',
+          overflow: 'hidden',
+        }}
+      >
+        <AbsoluteFill style={{ transform: 'scale(1.08)', opacity: 0.22 }}>
+          <Img
+            src={staticFile(bgRuta)}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(12px) grayscale(40%)' }}
+          />
+        </AbsoluteFill>
+        <AbsoluteFill
+          style={{
+            background: 'radial-gradient(circle at 50% 45%, rgba(15,23,42,0.72) 0%, rgba(5,7,12,0.96) 80%)',
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: '70px 140px 175px 140px',
+            textAlign: 'center',
+            opacity: enter,
+            transform: `translateY(${interpolate(enter, [0, 1], [26, 0])}px)`,
+          }}
+        >
+          {m?.dato_clave ? (
+            <div
+              style={{
+                display: 'inline-block',
+                backgroundColor: colorSello,
+                color: '#090d16',
+                fontSize: 24,
+                fontWeight: 900,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                padding: '8px 24px',
+                borderRadius: 10,
+                marginBottom: 24,
+              }}
+            >
+              {m.dato_clave}
+            </div>
+          ) : null}
+          <h2
+            style={{
+              margin: 0,
+              fontSize: 66,
+              fontWeight: 900,
+              lineHeight: 1.08,
+              color: '#F8FAFC',
+              letterSpacing: '-0.025em',
+              maxWidth: 1320,
+            }}
+          >
+            {m?.titulo_remate}
+          </h2>
+          {m?.subtitulo_remate ? (
+            <p
+              style={{
+                margin: '22px 0 0 0',
+                fontSize: 30,
+                fontWeight: 500,
+                color: '#CBD5E1',
+                maxWidth: 1120,
+                lineHeight: 1.35,
+              }}
+            >
+              {m.subtitulo_remate}
+            </p>
+          ) : null}
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
 
   const pop = spring({
     frame,
     fps,
     config: { damping: 10, stiffness: 165, mass: 0.7 },
   });
-
   const zoomLento = interpolate(
     frame,
-    [0, Math.max(durationInFrames, 1)],
-    [1.0, 1.07],
+    [0, Math.max(Math.min(durationInFrames, limiteMemeFrames), 1)],
+    [1.0, 1.06],
     { easing: Easing.out(Easing.quad), extrapolateRight: 'clamp' }
   );
-
-  // Micro temblor cómico en los primeros 12 frames (impacto meme real)
-  const shakeEnv = interpolate(frame, [0, 12], [1, 0], {
-    extrapolateRight: 'clamp',
-  });
+  const shakeEnv = interpolate(frame, [0, 12], [1, 0], { extrapolateRight: 'clamp' });
   const shakeX = Math.sin(frame * 2.8) * 14 * shakeEnv;
   const shakeY = Math.cos(frame * 3.4) * 10 * shakeEnv;
-
-  const colorSello = m?.color_sello ?? '#FACC15';
-  const ruta = m?.archivo ?? 'memes/meme_todo_bien_fuego.jpg';
 
   return (
     <AbsoluteFill
@@ -52,7 +132,6 @@ export const EscenaMeme: React.FC<{ escena: Escena }> = ({ escena }) => {
         fontFamily: 'system-ui, -apple-system, sans-serif',
       }}
     >
-      {/* Fondo desenfocado para llenar 16:9 sin recortar la plantilla real */}
       <AbsoluteFill style={{ transform: 'scale(1.12)' }}>
         <Img
           src={staticFile(ruta)}
@@ -65,7 +144,6 @@ export const EscenaMeme: React.FC<{ escena: Escena }> = ({ escena }) => {
         />
       </AbsoluteFill>
 
-      {/* Meme real completo, centrado y nítido con rebote + sacudida */}
       <AbsoluteFill
         style={{
           justifyContent: 'center',
@@ -90,7 +168,6 @@ export const EscenaMeme: React.FC<{ escena: Escena }> = ({ escena }) => {
         />
       </AbsoluteFill>
 
-      {/* Viñeta sutil para legibilidad */}
       <AbsoluteFill
         style={{
           background:
@@ -99,7 +176,6 @@ export const EscenaMeme: React.FC<{ escena: Escena }> = ({ escena }) => {
         }}
       />
 
-      {/* Sello estilo sticker inclinado */}
       {m?.sello ? (
         <div
           style={{
@@ -123,7 +199,6 @@ export const EscenaMeme: React.FC<{ escena: Escena }> = ({ escena }) => {
         </div>
       ) : null}
 
-      {/* Texto superior clásico de meme */}
       {m?.texto_arriba ? (
         <div
           style={{
@@ -153,7 +228,6 @@ export const EscenaMeme: React.FC<{ escena: Escena }> = ({ escena }) => {
         </div>
       ) : null}
 
-      {/* Texto inferior sobre los subtítulos */}
       {m?.texto_abajo ? (
         <div
           style={{

@@ -50,7 +50,7 @@ on:
         description: 'Tag del Release en GitHub donde subir el MP4'
         required: false
         type: string
-        default: checkpoint-1-2-aptoide-bruselas-v3-opt
+        default: checkpoint-1-2-v4-ritmo-motion
 
 permissions:
   contents: write
@@ -61,7 +61,7 @@ env:
   VELOCIDAD_VOZ: ${{ inputs.velocidad || '+6%' }}
   RESOLUCION_SALIDA: ${{ inputs.resolucion || '720p' }}
   NUM_PARTES: ${{ inputs.partes_paralelas || '4' }}
-  TAG_RELEASE: ${{ inputs.tag_release || 'checkpoint-1-2-aptoide-bruselas-v3-opt' }}
+  TAG_RELEASE: ${{ inputs.tag_release || 'checkpoint-1-2-v4-ritmo-motion' }}
 
 jobs:
   # =========================================================================
@@ -272,7 +272,7 @@ jobs:
           cd partes
           ls parte_*.mp4 | sort -V | sed "s/.*/file '&'/" > lista.txt
           cat lista.txt
-          OUT="../salida/documental_los_apks_v3_${RESOLUCION_SALIDA}.mp4"
+          OUT="../salida/documental_los_apks_v4_${RESOLUCION_SALIDA}.mp4"
           ffmpeg -y -hide_banner -loglevel error \
             -f concat -safe 0 -i lista.txt \
             -i ../datos/out/audio_maestro.wav \
@@ -302,7 +302,7 @@ jobs:
             gh release upload "$TAG_RELEASE" "$MP4_FILE" --repo "$GITHUB_REPOSITORY" --clobber
           else
             gh release create "$TAG_RELEASE" "$MP4_FILE" --repo "$GITHUB_REPOSITORY" \
-              --title "Documental Los APKs (v3 optimizado) — Aptoide, Bruselas, Fase 1 y Flujo Avanzado ($RESOLUCION_SALIDA)" \
+              --title "Documental Los APKs (v4 — Ritmo + Motion Graphics) — Aptoide, Bruselas, Fase 1 y Flujo Avanzado ($RESOLUCION_SALIDA)" \
               --notes "Render rápido paralelo (Matrix ${NUM_PARTES}x + escala nativa $RESOLUCION_SALIDA + concurrency dinámico + audio maestro sin cortes). Mismo contenido v3: resaltados corregidos, memes reales y SFX reales, Aptoide vs. Google 2014–2026, Bruselas/DMA, Flujo Avanzado 9 pasos/24h y Fase 1 del 30 de septiembre de 2026." \
               --target "$GITHUB_SHA"
           fi

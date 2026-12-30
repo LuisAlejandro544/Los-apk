@@ -9,6 +9,7 @@ import {
   Easing,
   Img,
   interpolate,
+  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
@@ -150,6 +151,111 @@ export const EscenaCapturaPro: React.FC<{ escena: Escena }> = ({ escena }) => {
           pointerEvents: 'none',
         }}
       />
+
+      {/* Overlay gráfico opcional: billetes/$ y sello PATROCINADO para clones en anuncios */}
+      {cap.overlay_grafico === 'billetes_anuncio' ? (() => {
+        const popAnuncio = spring({ frame: Math.max(frame - 22, 0), fps, config: { damping: 11, stiffness: 170 } });
+        const billetes = [
+          { x: 120, y: 120, r: -14, d: 24 },
+          { x: 195, y: 210, r: 10, d: 34 },
+          { x: 96, y: 280, r: -8, d: 44 },
+        ];
+        return (
+          <AbsoluteFill style={{ pointerEvents: 'none' }}>
+            <div
+              style={{
+                position: 'absolute',
+                top: 96,
+                right: 52,
+                backgroundColor: '#10B981',
+                color: '#052e16',
+                fontSize: 24,
+                fontWeight: 900,
+                letterSpacing: '0.08em',
+                padding: '10px 22px',
+                borderRadius: 10,
+                border: '3px solid #052e16',
+                boxShadow: '0 14px 36px rgba(16,185,129,0.4)',
+                transform: `rotate(6deg) scale(${interpolate(popAnuncio, [0, 1], [0.4, 1])})`,
+                opacity: popAnuncio,
+              }}
+            >
+              $$$ PATROCINADO ✓
+            </div>
+            {billetes.map((b, i) => {
+              const bp = spring({ frame: Math.max(frame - b.d, 0), fps, config: { damping: 12, stiffness: 120 } });
+              const driftY = Math.sin((frame + i * 14) / 14) * 8;
+              return (
+                <div
+                  key={i}
+                  style={{
+                    position: 'absolute',
+                    right: b.x,
+                    top: b.y + driftY,
+                    width: 96,
+                    height: 50,
+                    borderRadius: 8,
+                    backgroundColor: '#059669',
+                    border: '3px solid #A7F3D0',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: 28,
+                    fontWeight: 900,
+                    color: '#ECFDF5',
+                    transform: `rotate(${b.r}deg) scale(${bp})`,
+                    opacity: interpolate(bp, [0, 1], [0, 0.92]),
+                    boxShadow: '0 12px 28px rgba(0,0,0,0.55)',
+                  }}
+                >
+                  $
+                </div>
+              );
+            })}
+          </AbsoluteFill>
+        );
+      })() : null}
+
+      {/* Overlay gráfico opcional: barra de estadísticas (Keep Android Open) */}
+      {cap.overlay_grafico === 'barra_stats' && cap.stats && cap.stats.length > 0 ? (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 148,
+            left: 96,
+            right: 96,
+            display: 'flex',
+            justifyContent: 'center',
+            gap: 24,
+            pointerEvents: 'none',
+          }}
+        >
+          {cap.stats.map((st, i) => {
+            const ep = spring({ frame: Math.max(frame - (10 + i * 10), 0), fps, config: { damping: 13, stiffness: 150 } });
+            const c = st.color ?? '#FACC15';
+            return (
+              <div
+                key={st.etiqueta}
+                style={{
+                  backgroundColor: 'rgba(10, 13, 20, 0.92)',
+                  border: `2px solid ${c}`,
+                  borderRadius: 14,
+                  padding: '12px 28px',
+                  textAlign: 'center',
+                  boxShadow: '0 14px 36px rgba(0,0,0,0.65)',
+                  opacity: ep,
+                  transform: `translateY(${interpolate(ep, [0, 1], [24, 0])}px)`,
+                }}
+              >
+                <div style={{ fontSize: 40, fontWeight: 900, color: c, lineHeight: 1 }}>{st.valor}</div>
+                <div style={{ fontSize: 15, fontWeight: 800, color: '#E2E8F0', letterSpacing: '0.06em', textTransform: 'uppercase', marginTop: 4 }}>
+                  {st.etiqueta}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
 
       {/* Distintivo discreto de fuente (esquina superior izquierda) */}
       <div

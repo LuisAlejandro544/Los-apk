@@ -11,7 +11,11 @@ import { fade } from '@remotion/transitions/fade';
 import { slide } from '@remotion/transitions/slide';
 import { AbsoluteFill, staticFile, useVideoConfig } from 'remotion';
 import { CapaCinematografica } from './components/CapaCinematografica';
+import { EscenaAduanaAPK } from './components/EscenaAduanaAPK';
 import { EscenaCapturaPro } from './components/EscenaCapturaPro';
+import { EscenaFase1Paises } from './components/EscenaFase1Paises';
+import { EscenaFlujo9Pasos } from './components/EscenaFlujo9Pasos';
+import { EscenaMultasDMA } from './components/EscenaMultasDMA';
 import { EscenaIcono3D } from './components/EscenaIcono3D';
 import { EscenaIntroRobot } from './components/EscenaIntroRobot';
 import { EscenaMeme } from './components/EscenaMeme';
@@ -62,6 +66,14 @@ function renderVisual(escena: Escena, indice: number, total: number) {
       return <EscenaIcono3D escena={escena} />;
     case 'meme_escena':
       return <EscenaMeme escena={escena} />;
+    case 'aduana_apk':
+      return <EscenaAduanaAPK escena={escena} />;
+    case 'multas_dma':
+      return <EscenaMultasDMA escena={escena} />;
+    case 'fase1_paises':
+      return <EscenaFase1Paises escena={escena} />;
+    case 'flujo_9_pasos':
+      return <EscenaFlujo9Pasos escena={escena} />;
     default:
       return <EscenaTarjeta escena={escena} indice={indice} total={total} />;
   }

@@ -280,9 +280,9 @@ jobs:
             -movflags +faststart \
             -shortest \
             "$OUT"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -of compact "$OUT"
           cd ..
           ls -lh salida/
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -of compact "$OUT"
 
       - name: Subir MP4 final como artifact descargable
         uses: actions/upload-artifact@v4

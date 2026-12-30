@@ -29,66 +29,84 @@ on:
         type: string
         default: '+6%'
       resolucion:
-        description: 'Resolución de salida'
+        description: 'Resolución de salida (720p usa render nativo --scale sin doble codificación)'
         required: true
         type: choice
         options:
-          - 1080p
           - 720p
+          - 1080p
         default: 720p
+      partes_paralelas:
+        description: 'Número de runners en paralelo (Matrix)'
+        required: false
+        type: choice
+        options:
+          - '2'
+          - '3'
+          - '4'
+          - '6'
+        default: '4'
       tag_release:
         description: 'Tag del Release en GitHub donde subir el MP4'
         required: false
         type: string
-        default: checkpoint-1-2-aptoide-bruselas-v3
+        default: checkpoint-1-2-aptoide-bruselas-v3-opt
 
 permissions:
   contents: write
 
-jobs:
-  renderizar:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    env:
-      MOTOR_VOZ: ${{ inputs.motor_voz || 'edge-tts' }}
-      VOZ_ID: ${{ inputs.voz || 'es-MX-JorgeNeural' }}
-      VELOCIDAD_VOZ: ${{ inputs.velocidad || '+6%' }}
-      RESOLUCION_SALIDA: ${{ inputs.resolucion || '720p' }}
-      TAG_RELEASE: ${{ inputs.tag_release || 'checkpoint-1-2-aptoide-bruselas-v3' }}
+env:
+  MOTOR_VOZ: ${{ inputs.motor_voz || 'edge-tts' }}
+  VOZ_ID: ${{ inputs.voz || 'es-MX-JorgeNeural' }}
+  VELOCIDAD_VOZ: ${{ inputs.velocidad || '+6%' }}
+  RESOLUCION_SALIDA: ${{ inputs.resolucion || '720p' }}
+  NUM_PARTES: ${{ inputs.partes_paralelas || '4' }}
+  TAG_RELEASE: ${{ inputs.tag_release || 'checkpoint-1-2-aptoide-bruselas-v3-opt' }}
 
+jobs:
+  # =========================================================================
+  # JOB 1: Preparar voces, timestamps, SFX, audio maestro y rangos de frames
+  # =========================================================================
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      partes_json: ${{ steps.calcular.outputs.partes_json }}
+      total_frames: ${{ steps.calcular.outputs.total_frames }}
+      duracion_seg: ${{ steps.calcular.outputs.duracion_seg }}
     steps:
       - name: Clonar repositorio
         uses: actions/checkout@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
 
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
 
-      - name: Instalar FFmpeg y librerías de navegador para render
+      # Opción 1: Reutilizar ffmpeg/ffprobe si el runner ya lo trae; si falta, instalación mínima
+      - name: Verificar FFmpeg/FFprobe (instalación rápida)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || \
-          sudo apt-get install -y ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+          if command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1; then
+            echo "FFmpeg y FFprobe ya están preinstalados."
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | head -n 1
 
       - name: Instalar dependencias de voz (según motor elegido)
         run: |
-          python -m pip install --upgrade pip
           if [ "$MOTOR_VOZ" = "edge-tts" ]; then
-            pip install --upgrade edge-tts
+            pip install --quiet --upgrade edge-tts
           elif [ "$MOTOR_VOZ" = "kokoro" ]; then
-            pip install kokoro-onnx soundfile
+            pip install --quiet kokoro-onnx soundfile
             mkdir -p /tmp/kokoro
-            curl -L -o /tmp/kokoro/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
-            curl -L -o /tmp/kokoro/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+            curl -sL -o /tmp/kokoro/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+            curl -sL -o /tmp/kokoro/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
           fi
 
-      - name: Generar SFX documentales, sonidos meme y cama ambiente
+      - name: Generar SFX documentales, conservar sonidos meme reales y cama ambiente
         run: python video/scripts/generar_sfx.py
 
       - name: Generar voces y timestamps palabra por palabra
@@ -98,41 +116,192 @@ jobs:
             --voz "$VOZ_ID" \
             --velocidad "$VELOCIDAD_VOZ"
 
+      - name: Mezclar audio maestro continuo (cero cortes entre partes)
+        run: |
+          mkdir -p video/out
+          python video/scripts/mezclar_audio_maestro.py \
+            --guion video/data/guion_escenas.json \
+            --public-dir video/public \
+            --salida-wav video/out/audio_maestro.wav
+
+      - name: Calcular rangos de frames para Matrix paralelo
+        id: calcular
+        run: |
+          INFO=$(python video/scripts/mezclar_audio_maestro.py \
+            --guion video/data/guion_escenas.json \
+            --num-partes "$NUM_PARTES" \
+            --solo-info)
+          echo "Plan de render paralelo: $INFO"
+          PARTES=$(echo "$INFO" | python -c "import json,sys; print(json.dumps(json.load(sys.stdin)['partes']))")
+          TOTAL=$(echo "$INFO" | python -c "import json,sys; print(json.load(sys.stdin)['total_frames'])")
+          DUR=$(echo "$INFO" | python -c "import json,sys; print(json.load(sys.stdin)['duracion_seg'])")
+          echo "partes_json=$PARTES" >> "$GITHUB_OUTPUT"
+          echo "total_frames=$TOTAL" >> "$GITHUB_OUTPUT"
+          echo "duracion_seg=$DUR" >> "$GITHUB_OUTPUT"
+
+      - name: Subir datos preparados para los runners paralelos
+        uses: actions/upload-artifact@v4
+        with:
+          name: datos-preparados
+          path: |
+            video/data/guion_escenas.json
+            video/data/subtitulos_tiempos.json
+            video/public/audios/
+            video/public/sfx/
+            video/out/audio_maestro.wav
+          retention-days: 1
+
+  # =========================================================================
+  # JOB 2 (Opción 5): Renderizar fragmentos en paralelo (Matrix)
+  #   - Opción 1: Librerías mínimas sin --install-recommends ni reinstalar ffmpeg
+  #   - Opción 2: Render nativo 720p con --scale=0.6666666667 (sin doble codificación)
+  #   - Opción 3: --concurrency=$(nproc) (4 hilos en ubuntu-latest)
+  # =========================================================================
+  renderizar_parte:
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: true
+      matrix:
+        parte: ${{ fromJSON(needs.preparar.outputs.partes_json) }}
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Caché de npm y navegador headless de Remotion
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            video/node_modules/.remotion
+            ~/.cache/remotion
+          key: remotion-${{ runner.os }}-node22-${{ hashFiles('video/package.json') }}
+          restore-keys: |
+            remotion-${{ runner.os }}-node22-
+
+      # Opción 1: Solo librerías mínimas para Chromium sin paquetes recomendados ni ffmpeg
+      - name: Instalar librerías mínimas de Chromium (--no-install-recommends)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2t64 || \
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2
+
+      - name: Descargar datos preparados (voces, subtítulos y SFX)
+        uses: actions/download-artifact@v4
+        with:
+          name: datos-preparados
+          path: video
+
       - name: Instalar dependencias de Remotion
         working-directory: video
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --prefer-offline
 
-      - name: Renderizar documental MP4
+      - name: Renderizar parte ${{ matrix.parte.idx }} (frames ${{ matrix.parte.inicio }}-${{ matrix.parte.fin }})
         working-directory: video
         run: |
           mkdir -p out
-          npx remotion render src/index.ts Documental out/documental_base_1080p.mp4 \
-            --codec=h264 --concurrency=2 --license-key=free-license
+          HILOS=$(nproc)
           if [ "$RESOLUCION_SALIDA" = "720p" ]; then
-            ffmpeg -y -i out/documental_base_1080p.mp4 -vf scale=1280:720 -c:v libx264 -preset medium -crf 21 -c:a copy out/documental_los_apks_v3_720p.mp4
-            rm -f out/documental_base_1080p.mp4
+            ESCALA="0.6666666667"
           else
-            mv out/documental_base_1080p.mp4 out/documental_los_apks_v3_1080p.mp4
+            ESCALA="1"
           fi
-          ls -lh out/
+          echo "Renderizando parte ${{ matrix.parte.idx }} | escala=$ESCALA | hilos=$HILOS | frames=${{ matrix.parte.inicio }}-${{ matrix.parte.fin }}"
+          npx remotion render src/index.ts Documental "out/parte_${{ matrix.parte.idx }}.mp4" \
+            --frames="${{ matrix.parte.inicio }}-${{ matrix.parte.fin }}" \
+            --scale="$ESCALA" \
+            --codec=h264 \
+            --concurrency="$HILOS" \
+            --muted \
+            --license-key=free-license
+          ls -lh "out/parte_${{ matrix.parte.idx }}.mp4"
 
-      - name: Subir MP4 como artifact descargable
+      - name: Subir fragmento de vídeo ${{ matrix.parte.idx }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: parte-video-${{ matrix.parte.idx }}
+          path: video/out/parte_${{ matrix.parte.idx }}.mp4
+          retention-days: 1
+
+  # =========================================================================
+  # JOB 3: Unir fragmentos con `-c copy` + audio maestro y publicar Release
+  # =========================================================================
+  unir_y_publicar:
+    needs: [preparar, renderizar_parte]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verificar FFmpeg (instalación rápida si falta)
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1; then
+            echo "FFmpeg ya está preinstalado."
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+
+      - name: Descargar audio maestro y metadatos
+        uses: actions/download-artifact@v4
+        with:
+          name: datos-preparados
+          path: datos
+
+      - name: Descargar todos los fragmentos de vídeo
+        uses: actions/download-artifact@v4
+        with:
+          pattern: parte-video-*
+          merge-multiple: true
+          path: partes
+
+      - name: Concatenar partes (sin recodificar vídeo) y multiplexar audio maestro
+        run: |
+          mkdir -p salida
+          cd partes
+          ls parte_*.mp4 | sort -V | sed "s/.*/file '&'/" > lista.txt
+          cat lista.txt
+          OUT="../salida/documental_los_apks_v3_${RESOLUCION_SALIDA}.mp4"
+          ffmpeg -y -hide_banner -loglevel error \
+            -f concat -safe 0 -i lista.txt \
+            -i ../datos/out/audio_maestro.wav \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v copy \
+            -c:a aac -b:a 192k \
+            -movflags +faststart \
+            -shortest \
+            "$OUT"
+          cd ..
+          ls -lh salida/
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -of compact "$OUT"
+
+      - name: Subir MP4 final como artifact descargable
         uses: actions/upload-artifact@v4
         with:
           name: documental-mp4-${{ env.TAG_RELEASE }}-${{ env.RESOLUCION_SALIDA }}
-          path: video/out/*.mp4
+          path: salida/*.mp4
           retention-days: 14
 
       - name: Publicar MP4 en GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          MP4_FILE=$(ls video/out/*.mp4 | head -n 1)
-          if gh release view "$TAG_RELEASE" >/dev/null 2>&1; then
-            gh release upload "$TAG_RELEASE" "$MP4_FILE" --clobber
+          MP4_FILE=$(ls salida/*.mp4 | head -n 1)
+          if gh release view "$TAG_RELEASE" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG_RELEASE" "$MP4_FILE" --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$TAG_RELEASE" "$MP4_FILE" \
-              --title "Documental Los APKs (v3) — Aptoide, Bruselas, Fase 1 y Flujo Avanzado ($RESOLUCION_SALIDA)" \
-              --notes "Edición actualizada: resaltados corregidos y zoom sin recortes, memes reales y sonidos de memes reales (Vine Boom, Bruh, Sad Trombone, Record Scratch, Dun Dun Dun), Aptoide vs. Google 2014–2026 (demanda en EE. UU. y entrada a Google Play), Bruselas/DMA (€4.125M TJUE + €890M Comisión Europea), Flujo Avanzado de 9 pasos/24h y restricciones del 30 de septiembre de 2026 en Brasil, Indonesia, Singapur y Tailandia." \
+            gh release create "$TAG_RELEASE" "$MP4_FILE" --repo "$GITHUB_REPOSITORY" \
+              --title "Documental Los APKs (v3 optimizado) — Aptoide, Bruselas, Fase 1 y Flujo Avanzado ($RESOLUCION_SALIDA)" \
+              --notes "Render rápido paralelo (Matrix ${NUM_PARTES}x + escala nativa $RESOLUCION_SALIDA + concurrency dinámico + audio maestro sin cortes). Mismo contenido v3: resaltados corregidos, memes reales y SFX reales, Aptoide vs. Google 2014–2026, Bruselas/DMA, Flujo Avanzado 9 pasos/24h y Fase 1 del 30 de septiembre de 2026." \
               --target "$GITHUB_SHA"
           fi

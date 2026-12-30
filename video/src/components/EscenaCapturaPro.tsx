@@ -43,9 +43,7 @@ export const EscenaCapturaPro: React.FC<{ escena: Escena }> = ({ escena }) => {
   const scaledW = baseW * zoom;
   const scaledH = baseH * zoom;
 
-  // Micro deriva sutil orgánica estilo cámara en mano muy estabilizada
-  const derivaX = Math.sin(frame / 42) * 3.5;
-  const derivaY = Math.cos(frame / 51) * 3;
+  // Sin micro-deriva continua: mantiene el texto nítido y mejora la compresión H.264
 
   // Mover el punto (focoX, focoY) al centro visual de la pantalla (960, 505)
   const centroX = 960;
@@ -69,8 +67,7 @@ export const EscenaCapturaPro: React.FC<{ escena: Escena }> = ({ escena }) => {
     ty = Math.max(minTy, Math.min(maxTy, ty));
   }
 
-  tx += derivaX;
-  ty += derivaY;
+
 
   const tinte =
     cap.tinte === 'alerta'

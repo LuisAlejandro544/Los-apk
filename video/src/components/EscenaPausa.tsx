@@ -1,6 +1,6 @@
 /**
  * Efecto de pausa cómica / crítica estilo YouTube:
- * Congela la noticia real de malware dentro de Google Play (Necro, 11M+ instalaciones),
+ * Congela la noticia real de malware dentro de Google Play (CamScanner / Necro.n, +100M descargas),
  * aplica desaturación, barras de pausa, círculo dibujado a mano y el remate pedido.
  */
 import React from 'react';

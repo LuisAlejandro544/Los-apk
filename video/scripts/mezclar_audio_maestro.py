@@ -2,20 +2,15 @@
 """
 Mezcla el audio maestro continuo del documental con FFmpeg replicando
 exactamente los tiempos, transiciones superpuestas y volúmenes de
-video/src/Documental.tsx.
-
-Por qué existe:
-Cuando Remotion renderiza por partes en paralelo (--frames=inicio-fin),
-cada fragmento se genera con --muted para concatenar vídeo con `-c copy`
-sin cortes ni chasquidos de priming AAC. Este script construye una sola
-pista WAV continua perfecta (voz + SFX + música ambiente) para multiplexarla
-una única vez al final.
+video/src/Documental.tsx, y normaliza la sonoridad al estándar de YouTube
+(-14 LUFS, true peak -1.5 dBTP) con loudnorm en dos pasadas.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -37,7 +32,6 @@ def calcular_linea_tiempo(guion: dict) -> tuple[int, list[dict]]:
     fps = int(guion.get("fps") or 30)
     cursor = 0
     eventos: list[dict] = []
-
     for i, escena in enumerate(guion["escenas"]):
         trans = escena.get("transicion_entrada")
         if i > 0 and trans and trans != "corte":
@@ -54,7 +48,6 @@ def calcular_linea_tiempo(guion: dict) -> tuple[int, list[dict]]:
             }
         )
         cursor += dur_frames
-
     total_frames = max(cursor, fps)
     return total_frames, eventos
 
@@ -75,6 +68,73 @@ def calcular_partes(total_frames: int, num_partes: int) -> list[dict]:
     return resultado
 
 
+def normalizar_loudness_youtube(wav_entrada: Path, wav_salida: Path) -> None:
+    """
+    Aplica normalización EBU R128 en dos pasadas para YouTube:
+    I=-14 LUFS, TP=-1.5 dBTP, LRA=11.
+    Si el análisis falla, hace fallback a loudnorm de una sola pasada.
+    """
+    filtro_medicion = "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json"
+    proc = subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-hide_banner",
+            "-i",
+            str(wav_entrada),
+            "-af",
+            filtro_medicion,
+            "-f",
+            "null",
+            "-",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    match = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", proc.stderr, re.DOTALL)
+    if match:
+        stats = json.loads(match.group(0))
+        filtro_aplicar = (
+            "loudnorm=I=-14:TP=-1.5:LRA=11"
+            f":measured_I={stats['input_i']}"
+            f":measured_TP={stats['input_tp']}"
+            f":measured_LRA={stats['input_lra']}"
+            f":measured_thresh={stats['input_thresh']}"
+            f":offset={stats['target_offset']}"
+            ":linear=true"
+        )
+        print(
+            f"Normalizando audio (2 pasadas): entrada={stats['input_i']} LUFS "
+            f"(TP={stats['input_tp']} dBTP) -> objetivo=-14 LUFS (-1.5 dBTP)"
+        )
+    else:
+        filtro_aplicar = "loudnorm=I=-14:TP=-1.5:LRA=11"
+        print("Aviso: no se pudo leer JSON de loudnorm; usando 1 pasada.")
+
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-i",
+            str(wav_entrada),
+            "-af",
+            filtro_aplicar,
+            "-ar",
+            "48000",
+            "-ac",
+            "2",
+            "-c:a",
+            "pcm_s16le",
+            str(wav_salida),
+        ],
+        check=True,
+    )
+
+
 def mezclar_audio(guion_path: Path, public_dir: Path, salida_wav: Path) -> None:
     guion = json.loads(guion_path.read_text(encoding="utf-8"))
     fps = int(guion.get("fps") or 30)
@@ -84,11 +144,8 @@ def mezclar_audio(guion_path: Path, public_dir: Path, salida_wav: Path) -> None:
     entradas: list[str] = []
     filtros: list[str] = []
     etiquetas_mix: list[str] = []
-
-    # Contador real de entradas (-i)
     input_idx = 0
 
-    # Pista 0: base silenciosa de duración exacta para anclar amix=duration=first
     entradas.extend(
         [
             "-f",
@@ -102,7 +159,6 @@ def mezclar_audio(guion_path: Path, public_dir: Path, salida_wav: Path) -> None:
     etiquetas_mix.append("[0:a]")
     input_idx += 1
 
-    # Cama musical ambiente en bucle (mismo volumen 0.13 que Documental.tsx)
     musica = public_dir / "sfx" / "musica_ambiente.wav"
     if musica.exists():
         entradas.extend(["-stream_loop", "-1", "-i", str(musica)])
@@ -113,10 +169,8 @@ def mezclar_audio(guion_path: Path, public_dir: Path, salida_wav: Path) -> None:
         etiquetas_mix.append("[bg]")
         input_idx += 1
 
-    # Voces y efectos de sonido por escena
     for ev in eventos:
         start_ms = ev["start_ms"]
-
         if ev["audio"]:
             ruta_voz = public_dir / ev["audio"]
             if ruta_voz.exists():
@@ -128,7 +182,6 @@ def mezclar_audio(guion_path: Path, public_dir: Path, salida_wav: Path) -> None:
                 )
                 etiquetas_mix.append(f"[{tag}]")
                 input_idx += 1
-
         if ev["sfx_inicio"]:
             ruta_sfx = public_dir / ev["sfx_inicio"]
             if ruta_sfx.exists():
@@ -153,6 +206,9 @@ def mezclar_audio(guion_path: Path, public_dir: Path, salida_wav: Path) -> None:
         tmp.write(";\n".join(filtros))
         script_path = Path(tmp.name)
 
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp_wav:
+        crudo_wav = Path(tmp_wav.name)
+
     try:
         cmd = [
             "ffmpeg",
@@ -171,14 +227,16 @@ def mezclar_audio(guion_path: Path, public_dir: Path, salida_wav: Path) -> None:
             "48000",
             "-ac",
             "2",
-            str(salida_wav),
+            str(crudo_wav),
         ]
         subprocess.run(cmd, check=True)
+        normalizar_loudness_youtube(crudo_wav, salida_wav)
     finally:
         script_path.unlink(missing_ok=True)
+        crudo_wav.unlink(missing_ok=True)
 
     print(
-        f"Audio maestro generado: {salida_wav} "
+        f"Audio maestro generado y normalizado: {salida_wav} "
         f"({total_seg:.2f}s, {total_frames} frames, {n_mix} pistas mezcladas)"
     )
 

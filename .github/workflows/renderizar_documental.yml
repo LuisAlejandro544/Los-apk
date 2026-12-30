@@ -222,6 +222,8 @@ jobs:
             --frames="${{ matrix.parte.inicio }}-${{ matrix.parte.fin }}" \
             --scale="$ESCALA" \
             --codec=h264 \
+            --crf=25 \
+            --x264-preset=medium \
             --concurrency="$HILOS" \
             --muted \
             --license-key=free-license
@@ -276,7 +278,7 @@ jobs:
             -i ../datos/out/audio_maestro.wav \
             -map 0:v:0 -map 1:a:0 \
             -c:v copy \
-            -c:a aac -b:a 192k \
+            -c:a aac -b:a 128k \
             -movflags +faststart \
             -shortest \
             "$OUT"

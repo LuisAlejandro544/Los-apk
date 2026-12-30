@@ -1,57 +1,116 @@
 /**
- * Composición principal del documental.
- * Recorre todas las escenas del guion JSON; si la escena incluye una captura web,
- * aplica el desplazamiento suave vertical con EscenaCaptura; de lo contrario usa
- * EscenaTarjeta. Siempre mantiene los subtítulos legibles encima.
+ * Composición principal v2 con ritmo editorial real de YouTube:
+ * - Usa <TransitionSeries> con fundidos, barridos y cortes secos (para la pausa cómica).
+ * - Integra cama musical ambiente a volumen bajo y SFX sincronizados por escena.
+ * - Superpone subtítulos dinámicos palabra por palabra (SubtitulosPro) y grano global.
  */
 import React from 'react';
 import { Audio } from '@remotion/media';
-import { AbsoluteFill, Series, staticFile, useVideoConfig } from 'remotion';
-import { EscenaCaptura } from './components/EscenaCaptura';
+import { TransitionSeries, linearTiming } from '@remotion/transitions';
+import { fade } from '@remotion/transitions/fade';
+import { slide } from '@remotion/transitions/slide';
+import { AbsoluteFill, staticFile, useVideoConfig } from 'remotion';
+import { CapaCinematografica } from './components/CapaCinematografica';
+import { EscenaCapturaPro } from './components/EscenaCapturaPro';
+import { EscenaIntroRobot } from './components/EscenaIntroRobot';
+import { EscenaPausa } from './components/EscenaPausa';
+import { EscenaReaccionMuro } from './components/EscenaReaccionMuro';
 import { EscenaTarjeta } from './components/EscenaTarjeta';
-import { Subtitulos } from './components/Subtitulos';
-import type { GuionDocumental } from './types';
+import { EscenaTimeline } from './components/EscenaTimeline';
+import { SubtitulosPro } from './components/SubtitulosPro';
+import type { Escena, GuionDocumental, PalabraTiempo } from './types';
+
+export const FRAMES_TRANSICION = 12;
 
 export type DocumentalProps = {
   guion: GuionDocumental;
+  subtitulos: Record<string, PalabraTiempo[]>;
 };
 
-export const Documental: React.FC<DocumentalProps> = ({ guion }) => {
+export function framesDeEscena(escena: Escena, fps: number): number {
+  const pausa = escena.pausa_despues_segundos ?? 0.3;
+  return Math.max(Math.round((escena.duracion_segundos + pausa) * fps), fps);
+}
+
+export function framesTotalesConTransiciones(guion: GuionDocumental): number {
+  const fps = guion.fps || 30;
+  let total = 0;
+  guion.escenas.forEach((escena, i) => {
+    total += framesDeEscena(escena, fps);
+    if (i > 0 && escena.transicion_entrada && escena.transicion_entrada !== 'corte') {
+      total -= FRAMES_TRANSICION;
+    }
+  });
+  return Math.max(total, fps);
+}
+
+function renderVisual(escena: Escena, indice: number, total: number) {
+  switch (escena.tipo) {
+    case 'intro_robot':
+      return <EscenaIntroRobot escena={escena} />;
+    case 'captura_zoom':
+      return <EscenaCapturaPro escena={escena} />;
+    case 'pausa_comica':
+      return <EscenaPausa escena={escena} />;
+    case 'timeline':
+      return <EscenaTimeline escena={escena} />;
+    case 'reaccion_muro':
+      return <EscenaReaccionMuro escena={escena} />;
+    default:
+      return <EscenaTarjeta escena={escena} indice={indice} total={total} />;
+  }
+}
+
+export const Documental: React.FC<DocumentalProps> = ({ guion, subtitulos }) => {
   const { fps } = useVideoConfig();
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#090b10' }}>
-      <Series>
-        {guion.escenas.map((escena, indice) => {
-          const pausa = escena.pausa_despues_segundos ?? 0.35;
-          const duracionFrames = Math.max(
-            Math.round((escena.duracion_segundos + pausa) * fps),
-            fps
-          );
+    <AbsoluteFill style={{ backgroundColor: '#07090d' }}>
+      {/* Cama musical ambiente oscura, muy suave y en bucle continuo */}
+      <Audio src={staticFile('sfx/musica_ambiente.wav')} loop volume={0.14} />
+
+      <TransitionSeries>
+        {guion.escenas.map((escena, idx) => {
+          const dur = framesDeEscena(escena, fps);
+          const trans = escena.transicion_entrada;
 
           return (
-            <Series.Sequence key={escena.id} durationInFrames={duracionFrames}>
-              <AbsoluteFill>
-                {escena.captura ? (
-                  <EscenaCaptura
-                    escena={escena}
-                    indice={indice}
-                    total={guion.escenas.length}
+            <React.Fragment key={escena.id}>
+              {idx > 0 && trans === 'fade' ? (
+                <TransitionSeries.Transition
+                  presentation={fade()}
+                  timing={linearTiming({ durationInFrames: FRAMES_TRANSICION })}
+                />
+              ) : null}
+              {idx > 0 && trans === 'slide' ? (
+                <TransitionSeries.Transition
+                  presentation={slide({ direction: 'from-right' })}
+                  timing={linearTiming({ durationInFrames: FRAMES_TRANSICION })}
+                />
+              ) : null}
+
+              <TransitionSeries.Sequence durationInFrames={dur} name={escena.id}>
+                <AbsoluteFill>
+                  {renderVisual(escena, idx, guion.escenas.length)}
+                  {escena.audio ? <Audio src={staticFile(escena.audio)} volume={1.0} /> : null}
+                  {escena.sfx_inicio ? (
+                    <Audio
+                      src={staticFile(escena.sfx_inicio)}
+                      volume={escena.tipo === 'pausa_comica' ? 0.65 : 0.36}
+                    />
+                  ) : null}
+                  <SubtitulosPro
+                    textoFallback={escena.texto_subtitulo}
+                    palabras={subtitulos[escena.id]}
                   />
-                ) : (
-                  <EscenaTarjeta
-                    escena={escena}
-                    indice={indice}
-                    total={guion.escenas.length}
-                  />
-                )}
-                {escena.audio ? <Audio src={staticFile(escena.audio)} /> : null}
-                <Subtitulos texto={escena.texto_subtitulo} />
-              </AbsoluteFill>
-            </Series.Sequence>
+                </AbsoluteFill>
+              </TransitionSeries.Sequence>
+            </React.Fragment>
           );
         })}
-      </Series>
+      </TransitionSeries>
+
+      <CapaCinematografica />
     </AbsoluteFill>
   );
 };

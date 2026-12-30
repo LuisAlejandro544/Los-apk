@@ -1,154 +1,319 @@
 {
-  "titulo_video": "Checkpoint 1 — El primer anuncio de Google (25 de agosto de 2025)",
+  "titulo_video": "Checkpoint 1 v2 — El día que intentaron encadenar a Android",
   "fps": 30,
   "ancho": 1920,
   "alto": 1080,
   "escenas": [
     {
-      "id": "01_saludo",
-      "capitulo": "PRÓLOGO · FIN DE AÑO 2026",
-      "titulo": "Antes que nada, felices fiestas",
-      "subtitulo": "Documental: todo lo que pasó con los APKs y el futuro de Android.",
-      "puntos": [
-        "Voz Edge-TTS en español (estilo clásico de YouTube)",
-        "Parte 1: el origen real de la medida en agosto de 2025",
-        "Fuentes oficiales y capturas reales paso a paso"
-      ],
+      "id": "01_intro_robot",
+      "tipo": "intro_robot",
+      "capitulo": "ESPECIAL FIN DE AÑO 2026",
+      "titulo": "¿El fin de los APKs libres?",
+      "subtitulo": "Todo empezó en agosto de 2025.",
       "estilo": "gancho",
-      "texto_subtitulo": "Ante todo, feliz Nochebuena si estás viendo esto en Año Viejo, o feliz Año Nuevo si ya pasó el primero de enero. Hoy te cuento, desde el principio, todo lo que pasó con los APKs en Android.",
-      "texto_voz": "Ante todo... feliz noche buena si estás viendo esto en año viejo, o feliz año nuevo si ya pasó el primero de enero. Hoy te cuento, desde el principio, todo lo que pasó con los a pe kás en ándroid.",
+      "imagen_fondo": "arte/robot_encadenado.jpg",
+      "sfx_inicio": "sfx/sfx_boom.wav",
+      "texto_subtitulo": "Ante todo, feliz Nochebuena si estás viendo esto en Año Viejo, o feliz Año Nuevo si ya pasó el primero de enero. Ponte cómodo, porque hoy repasamos cómo Google empezó a ponerle cadenas a los APKs en Android.",
+      "texto_voz": "Ante todo... feliz noche buena si estás viendo esto en año viejo, o feliz año nuevo si ya pasó el primero de enero. Ponte cómodo... porque hoy repasamos cómo gúgol empezó a ponerle cadenas a los a pe kás en ándroid.",
       "duracion_segundos": 11.5,
-      "pausa_despues_segundos": 0.45
+      "pausa_despues_segundos": 0.25
     },
     {
-      "id": "02_el_primer_anuncio",
-      "capitulo": "CAPÍTULO 1 · 25 DE AGOSTO DE 2025",
-      "titulo": "El día en que empezó todo",
+      "id": "02_anuncio_2025",
+      "tipo": "captura_zoom",
+      "capitulo": "25 DE AGOSTO DE 2025",
+      "titulo": "El anuncio que lo cambió todo",
       "estilo": "capitulo",
+      "transicion_entrada": "slide",
+      "sfx_inicio": "sfx/sfx_whoosh.wav",
       "captura": {
         "archivo": "capturas/captura_01_anuncio_2025.jpg",
-        "etiqueta_fuente": "Blog oficial de Android Developers · 25 de agosto de 2025",
+        "ancho_px": 1440,
+        "alto_px": 2700,
+        "etiqueta_fuente": "Blog oficial de Android Developers",
         "referencia": "elevating-android-security.html",
-        "scroll_desde": 0.0,
-        "scroll_hasta": 0.16,
-        "zoom_desde": 1.0,
-        "zoom_hasta": 1.02
+        "foco_y_desde": 0.14,
+        "foco_y_hasta": 0.28,
+        "zoom_desde": 1.04,
+        "zoom_hasta": 1.24,
+        "tinte": "frio"
       },
-      "texto_subtitulo": "Para entender por qué hoy estamos así, hay que volver al 25 de agosto de 2025. Ese día, Suzanne Frey publicó en el blog oficial un artículo llamado: Una nueva capa de seguridad para dispositivos Android certificados.",
-      "texto_voz": "Para entender por qué hoy estamos así... hay que volver al veinticinco de agosto de dos mil veinticinco. Ese día, Susán Frei publicó en el blog oficial un artículo llamado... Una nueva capa de seguridad para dispositivos ándroid certificados.",
-      "duracion_segundos": 12.5,
-      "pausa_despues_segundos": 0.4
-    },
-    {
-      "id": "03_excusa_50x_y_aeropuerto",
-      "capitulo": "CAPÍTULO 1 · EL ARGUMENTO DE GOOGLE",
-      "titulo": "“50 veces más malware” y el aeropuerto",
-      "estilo": "alerta",
-      "captura": {
-        "archivo": "capturas/captura_01_anuncio_2025.jpg",
-        "etiqueta_fuente": "Blog oficial de Android Developers · Cita del análisis de seguridad",
-        "referencia": "elevating-android-security.html",
-        "scroll_desde": 0.16,
-        "scroll_hasta": 0.34,
-        "zoom_desde": 1.01,
-        "zoom_hasta": 1.035
-      },
-      "texto_subtitulo": "Su argumento principal fue directo: aseguraron haber encontrado más de 50 veces más malware en apps descargadas de internet que en Google Play. Y lo vendieron como revisar el documento en un aeropuerto: verificar quién eres, no revisar tu maleta.",
-      "texto_voz": "Su argumento principal fue directo... aseguraron haber encontrado más de cincuenta veces más málwer en aplicaciones descargadas de internet que en gúgol plei. Y lo vendieron como revisar el documento en un aeropuerto... verificar quién eres, pero supuestamente sin revisar tu maleta.",
-      "duracion_segundos": 14.5,
-      "pausa_despues_segundos": 0.4
-    },
-    {
-      "id": "04_apoyos_y_promesa",
-      "capitulo": "CAPÍTULO 1 · LA PROMESA OFICIAL",
-      "titulo": "Consola aparte y la frase de la polémica",
-      "estilo": "dato",
-      "captura": {
-        "archivo": "capturas/captura_01_anuncio_2025.jpg",
-        "etiqueta_fuente": "Blog oficial de Android Developers · Apoyos y cuentas",
-        "referencia": "elevating-android-security.html",
-        "scroll_desde": 0.34,
-        "scroll_hasta": 0.56,
-        "zoom_desde": 1.0,
-        "zoom_hasta": 1.025
-      },
-      "texto_subtitulo": "También presumieron apoyo de bancos de Brasil y gobiernos de Indonesia y Tailandia. Prometieron una consola nueva para quien publica fuera de Play Store, cuentas para estudiantes y hobbyists, y aseguraron que el sideloading tendría la misma libertad.",
-      "texto_voz": "También presumieron apoyo de bancos de Brasil y gobiernos de Indonesia y Tailandia. Prometieron una consola nueva para quien publica fuera de plei estor, cuentas para estudiantes y jóbists... y aseguraron que el said lou ding seguiría teniendo la misma libertad.",
-      "duracion_segundos": 14.0,
-      "pausa_despues_segundos": 0.4
-    },
-    {
-      "id": "05_cronologia_original",
-      "capitulo": "CAPÍTULO 1 · EL CALENDARIO ANUNCIADO",
-      "titulo": "La hoja de ruta que nos prometieron en 2025",
-      "estilo": "capitulo",
-      "captura": {
-        "archivo": "capturas/captura_01_anuncio_2025.jpg",
-        "etiqueta_fuente": "Blog oficial de Android Developers · Timeline original (agosto 2025)",
-        "referencia": "elevating-android-security.html",
-        "scroll_desde": 0.56,
-        "scroll_hasta": 0.72,
-        "zoom_desde": 1.0,
-        "zoom_hasta": 1.03
-      },
-      "texto_subtitulo": "Ese mismo día dejaron marcada la hoja de ruta: octubre de 2025 para acceso anticipado, marzo de 2026 abierto a todos, septiembre de 2026 en Brasil, Indonesia, Singapur y Tailandia, y 2027 para el resto del planeta.",
-      "texto_voz": "Ese mismo día dejaron marcada la hoja de ruta... octubre de dos mil veinticinco para acceso anticipado... marzo de dos mil veintiséis abierto a todos... septiembre de dos mil veintiséis en Brasil, Indonesia, Singapur y Tailandia... y dos mil veintisiete, para el resto del planeta.",
-      "duracion_segundos": 14.0,
-      "pausa_despues_segundos": 0.45
-    },
-    {
-      "id": "06_portal_oficial",
-      "capitulo": "CAPÍTULO 1 · EL PORTAL DE VERIFICACIÓN",
-      "titulo": "Cómo terminó plasmado en la web oficial",
-      "estilo": "dato",
-      "captura": {
-        "archivo": "capturas/captura_02_portal_2026.jpg",
-        "etiqueta_fuente": "Portal oficial · Android Developer Verification",
-        "referencia": "developer.android.com/developer-verification",
-        "scroll_desde": 0.0,
-        "scroll_hasta": 0.42,
-        "zoom_desde": 1.0,
-        "zoom_hasta": 1.02
-      },
-      "texto_subtitulo": "Hoy, en el portal oficial de verificación, esa idea ya está estructurada en dos caminos: Play Console o la consola externa de Android, con el calendario apuntando directo al salto global de 2027.",
-      "texto_voz": "Hoy, en el portal oficial de verificación, esa idea ya está estructurada en dos caminos... plei cónsol o la consola externa de ándroid, con el calendario apuntando directo al salto global de dos mil veintisiete.",
+      "texto_subtitulo": "Todo arrancó el 25 de agosto de 2025. Ese día, Suzanne Frey publicó en el blog oficial un artículo llamado: Una nueva capa de seguridad para dispositivos Android certificados. Suena inofensivo, pero ahí empezó el incendio.",
+      "texto_voz": "Todo arrancó el veinticinco de agosto de dos mil veinticinco. Ese día, susán frei publicó en el blog oficial un artículo llamado... Una nueva capa de seguridad para dispositivos ándroid certificados. Suena inofensivo... pero ahí empezó el incendio.",
       "duracion_segundos": 12.0,
-      "pausa_despues_segundos": 0.4
+      "pausa_despues_segundos": 0.25
     },
     {
-      "id": "07_reaccion_comunidad",
-      "capitulo": "CAPÍTULO 1 · LA REACCIÓN INMEDIATA",
-      "titulo": "Pero la comunidad no se lo creyó",
+      "id": "03_malware_50x",
+      "tipo": "captura_zoom",
+      "capitulo": "EL ARGUMENTO",
+      "titulo": "50 veces más malware",
       "estilo": "alerta",
+      "transicion_entrada": "fade",
+      "sfx_inicio": "sfx/sfx_marker.wav",
       "captura": {
-        "archivo": "capturas/captura_03_reaccion_comunidad.jpg",
-        "etiqueta_fuente": "Campaña comunitaria · Keep Android Open",
-        "referencia": "keepandroidopen.org",
-        "scroll_desde": 0.0,
-        "scroll_hasta": 0.32,
-        "zoom_desde": 1.0,
-        "zoom_hasta": 1.03
+        "archivo": "capturas/captura_01_anuncio_2025.jpg",
+        "ancho_px": 1440,
+        "alto_px": 2700,
+        "etiqueta_fuente": "Cita exacta del blog oficial",
+        "referencia": "25 de agosto de 2025",
+        "foco_x": 0.52,
+        "foco_y_desde": 0.36,
+        "foco_y_hasta": 0.382,
+        "zoom_desde": 1.45,
+        "zoom_hasta": 1.98,
+        "tinte": "alerta",
+        "resaltados": [
+          {
+            "x": 0.5389,
+            "y": 0.3767,
+            "w": 0.1437,
+            "h": 0.0082,
+            "color": "amarillo",
+            "inicio_seg": 1.6
+          }
+        ]
       },
-      "texto_subtitulo": "En cuestión de semanas, desarrolladores independientes y proyectos open source encendieron las alarmas. Para ellos, pedir identidad oficial y llave registrada no era solo un control de seguridad: era cambiar las reglas de Android para siempre.",
-      "texto_voz": "En cuestión de semanas, desarrolladores independientes y proyectos oupen sors encendieron las alarmas. Para ellos, pedir identidad oficial y llave registrada no era solo un control de seguridad... era cambiar las reglas de ándroid para siempre.",
-      "duracion_segundos": 13.5,
-      "pausa_despues_segundos": 0.45
+      "texto_subtitulo": "Su justificación principal fue directa: dijeron haber encontrado más de 50 veces más malware en fuentes externas de internet que en aplicaciones disponibles dentro de Google Play.",
+      "texto_voz": "Su justificación principal fue directa... dijeron haber encontrado más de cincuenta veces más málwer en fuentes externas de internet... que en aplicaciones disponibles dentro de gúgol plei.",
+      "duracion_segundos": 9.0,
+      "pausa_despues_segundos": 0.1
     },
     {
-      "id": "08_cierre_checkpoint_1",
-      "capitulo": "FIN DEL CHECKPOINT 1",
-      "titulo": "Así empezó la tormenta de 2025",
-      "subtitulo": "En la siguiente parte veremos el flujo de 24 horas, por qué Google no dio marcha atrás y si Shizuku realmente ayuda.",
+      "id": "04_pausa_virus_play",
+      "tipo": "pausa_comica",
+      "capitulo": "MOMENTO DE PAUSA",
+      "titulo": "Un segundo...",
+      "estilo": "alerta",
+      "transicion_entrada": "corte",
+      "sfx_inicio": "sfx/sfx_scratch.wav",
+      "captura": {
+        "archivo": "capturas/captura_06_malware_play.jpg",
+        "ancho_px": 780,
+        "alto_px": 640,
+        "etiqueta_fuente": "SiliconANGLE · Troyano Necro en Google Play",
+        "referencia": "11M+ instalaciones",
+        "foco_y_desde": 0.5,
+        "foco_y_hasta": 0.5,
+        "zoom_desde": 1.0,
+        "zoom_hasta": 1.05
+      },
+      "frase_pausa": "Vaya, hasta Google sabe que en su tienda hay virus",
+      "texto_subtitulo": "Espera un segundo... Vaya, hasta Google sabe que en su propia tienda también hay virus. Solo recuerda casos como Necro, con once millones de descargas dentro de Play Store, o Vapor, con decenas de millones más.",
+      "texto_voz": "Espera un segundo... Vaya, hasta gúgol sabe que en su propia tienda hay virus. Solo recuerda casos como necro, con once millones de descargas dentro de plei estor... o vapor, con decenas de millones más.",
+      "duracion_segundos": 10.5,
+      "pausa_despues_segundos": 0.35
+    },
+    {
+      "id": "05_aeropuerto_y_libertad",
+      "tipo": "captura_zoom",
+      "capitulo": "LA METÁFORA OFICIAL",
+      "titulo": "Como un control de aeropuerto",
+      "estilo": "dato",
+      "transicion_entrada": "slide",
+      "sfx_inicio": "sfx/sfx_marker.wav",
+      "captura": {
+        "archivo": "capturas/captura_01_anuncio_2025.jpg",
+        "ancho_px": 1440,
+        "alto_px": 2700,
+        "etiqueta_fuente": "Blog oficial · Identidad y promesa de libertad",
+        "referencia": "elevating-android-security.html",
+        "foco_x": 0.48,
+        "foco_y_desde": 0.445,
+        "foco_y_hasta": 0.684,
+        "zoom_desde": 1.72,
+        "zoom_hasta": 1.78,
+        "resaltados": [
+          {
+            "x": 0.3375,
+            "y": 0.4466,
+            "w": 0.1069,
+            "h": 0.0082,
+            "color": "cian",
+            "inicio_seg": 1.2
+          },
+          {
+            "x": 0.4313,
+            "y": 0.6836,
+            "w": 0.1361,
+            "h": 0.0082,
+            "color": "amarillo",
+            "inicio_seg": 7.0
+          }
+        ]
+      },
+      "texto_subtitulo": "Lo vendieron como pedir tu identificación en un aeropuerto: verificar quién eres, sin revisar la app. Y juraron que los desarrolladores tendrían la misma libertad para distribuir fuera de Play Store.",
+      "texto_voz": "Lo vendieron como pedir tu identificación en un aeropuerto... verificar quién eres, sin revisar la aplicación. Y juraron... que los desarrolladores tendrían la misma libertad para distribuir fuera de plei estor.",
+      "duracion_segundos": 10.5,
+      "pausa_despues_segundos": 0.3
+    },
+    {
+      "id": "06_timeline_2025",
+      "tipo": "timeline",
+      "capitulo": "HOJA DE RUTA · AGOSTO 2025",
+      "titulo": "El calendario que pusieron sobre la mesa",
+      "estilo": "capitulo",
+      "transicion_entrada": "slide",
+      "sfx_inicio": "sfx/sfx_whoosh.wav",
+      "hitos": [
+        {
+          "fecha": "Octubre 2025",
+          "titulo": "Acceso anticipado",
+          "detalle": "Invitaciones cerradas para que desarrolladores probaran el registro."
+        },
+        {
+          "fecha": "Marzo 2026",
+          "titulo": "Abierto a todos",
+          "detalle": "Se habilita el registro global en las consolas de verificación."
+        },
+        {
+          "fecha": "Septiembre 2026",
+          "titulo": "Primeros países",
+          "detalle": "Brasil, Indonesia, Singapur y Tailandia entran en vigor primero."
+        },
+        {
+          "fecha": "2027 en adelante",
+          "titulo": "Despliegue global",
+          "detalle": "La verificación se extiende al resto del mundo en equipos certificados.",
+          "activo": true
+        }
+      ],
+      "texto_subtitulo": "Ese mismo día marcaron el reloj: octubre de 2025 para pruebas cerradas, marzo de 2026 abierto a todos, septiembre de 2026 en cuatro países piloto, y 2027 para todo el planeta.",
+      "texto_voz": "Ese mismo día marcaron el reloj... octubre de dos mil veinticinco para pruebas cerradas... marzo de dos mil veintiséis abierto a todos... septiembre de dos mil veintiséis en cuatro países piloto... y dos mil veintisiete, para todo el planeta.",
+      "duracion_segundos": 12.0,
+      "pausa_despues_segundos": 0.3
+    },
+    {
+      "id": "07_fdroid_estalla",
+      "tipo": "captura_zoom",
+      "capitulo": "LA COMUNIDAD ESTALLA",
+      "titulo": "F-Droid lo llamó una amenaza existencial",
+      "estilo": "alerta",
+      "transicion_entrada": "fade",
+      "sfx_inicio": "sfx/sfx_boom.wav",
+      "captura": {
+        "archivo": "capturas/captura_04_fdroid_2025.jpg",
+        "ancho_px": 1440,
+        "alto_px": 1500,
+        "etiqueta_fuente": "Respuesta oficial de F-Droid · 29 de septiembre de 2025",
+        "referencia": "f-droid.org",
+        "foco_x": 0.43,
+        "foco_y_desde": 0.28,
+        "foco_y_hasta": 0.80,
+        "zoom_desde": 1.25,
+        "zoom_hasta": 1.62,
+        "tinte": "alerta",
+        "resaltados": [
+          {
+            "x": 0.30,
+            "y": 0.3376,
+            "w": 0.1535,
+            "h": 0.0155,
+            "color": "rojo",
+            "inicio_seg": 1.5
+          },
+          {
+            "x": 0.4785,
+            "y": 0.8896,
+            "w": 0.1104,
+            "h": 0.0155,
+            "color": "amarillo",
+            "inicio_seg": 6.8
+          }
+        ]
+      },
+      "texto_subtitulo": "La respuesta no tardó ni un mes. F-Droid acusó a las tiendas comerciales de ser focos de spyware y rastreadores, y advirtió que el decreto de Google podría terminar con F-Droid tal como lo conocemos.",
+      "texto_voz": "La respuesta no tardó ni un mes. efe droid acusó a las tiendas comerciales de ser focos de espáiwer y rastreadores... y advirtió que el decreto de gúgol podría terminar con efe droid, tal como lo conocemos.",
+      "duracion_segundos": 11.5,
+      "pausa_despues_segundos": 0.25
+    },
+    {
+      "id": "08_eff_alerta",
+      "tipo": "captura_zoom",
+      "capitulo": "PRESIÓN INTERNACIONAL",
+      "titulo": "La EFF también levantó la voz",
+      "estilo": "alerta",
+      "transicion_entrada": "slide",
+      "sfx_inicio": "sfx/sfx_whoosh.wav",
+      "captura": {
+        "archivo": "capturas/captura_05_eff_2025.jpg",
+        "ancho_px": 1440,
+        "alto_px": 1400,
+        "etiqueta_fuente": "Electronic Frontier Foundation · Noviembre 2025",
+        "referencia": "eff.org",
+        "foco_x": 0.40,
+        "foco_y_desde": 0.44,
+        "foco_y_hasta": 0.68,
+        "zoom_desde": 1.24,
+        "zoom_hasta": 1.48,
+        "tinte": "frio"
+      },
+      "texto_subtitulo": "Y la Electronic Frontier Foundation fue aún más dura: calificó este control centralizado de aplicaciones como un camino cada vez más grande hacia la censura en internet, y advirtió que muchos voluntarios simplemente se irían de Android.",
+      "texto_voz": "Y la fundación e efe efe fue aún más dura... calificó este control centralizado como un camino cada vez más grande hacia la censura en internet... y advirtió que muchos voluntarios simplemente se irían de ándroid.",
+      "duracion_segundos": 11.5,
+      "pausa_despues_segundos": 0.25
+    },
+    {
+      "id": "09_muro_reacciones",
+      "tipo": "reaccion_muro",
+      "capitulo": "ASÍ RESPONDIÓ INTERNET",
+      "titulo": "Lo que dijo la gente cuando se anunció",
+      "estilo": "alerta",
+      "transicion_entrada": "fade",
+      "sfx_inicio": "sfx/sfx_whoosh.wav",
+      "citas": [
+        {
+          "autor": "Cory Doctorow",
+          "rol": "Activista digital",
+          "frase": "Bautizó el giro de Google como “Darth Android”: traicionar la promesa original de sistema abierto.",
+          "acento": "#FACC15",
+          "inicio_seg": 0.4
+        },
+        {
+          "autor": "72 organizaciones",
+          "rol": "23 países",
+          "frase": "Firmaron una carta abierta junto a F-Droid, VideoLAN, GrapheneOS y la Free Software Foundation.",
+          "acento": "#38BDF8",
+          "inicio_seg": 3.0
+        },
+        {
+          "autor": "+100.000 firmas",
+          "rol": "Change.org",
+          "frase": "Compré mi teléfono, es mi propiedad. Si quisiera un jardín cerrado, habría comprado un iPhone.",
+          "acento": "#FB7185",
+          "inicio_seg": 6.0
+        },
+        {
+          "autor": "Usuarios técnicos",
+          "rol": "Foros y peticiones",
+          "frase": "Incluso en Play Store entran virus. Esto no se siente como seguridad: se siente como control.",
+          "acento": "#34D399",
+          "inicio_seg": 8.6
+        }
+      ],
+      "texto_subtitulo": "Cory Doctorow lo bautizó como Darth Android. Setenta y dos organizaciones de veintitrés países firmaron contra la medida, y más de cien mil personas dejaron un mismo mensaje en Change.org: si quisieran un sistema cerrado, comprarían un iPhone.",
+      "texto_voz": "cori dóctorou lo bautizó como dart ándroid. Setenta y dos organizaciones de veintitrés países firmaron contra la medida... y más de cien mil personas dejaron un mismo mensaje... si quisieran un sistema cerrado, comprarían un áifon.",
+      "duracion_segundos": 12.5,
+      "pausa_despues_segundos": 0.3
+    },
+    {
+      "id": "10_cierre_v2",
+      "tipo": "tarjeta",
+      "capitulo": "SIGUIENTE PARTE · CHECKPOINT 2",
+      "titulo": "Y aun así... Google no dio marcha atrás",
+      "subtitulo": "En la próxima parte: qué cambió en 2026, el flujo de 24 horas y si Shizuku realmente nos salva.",
       "puntos": [
-        "Primer anuncio verificado: 25 de agosto de 2025",
-        "Capturas reales integradas con scroll suave vertical",
-        "Listo para revisar y pasar al Checkpoint 2"
+        "La presión de gobiernos y bancos en 2026",
+        "Por qué el flujo avanzado no resuelve el problema",
+        "La verdad sobre Shizuku en 2027"
       ],
       "estilo": "cierre",
-      "texto_subtitulo": "Y así fue como todo arrancó en agosto de 2025. En la siguiente parte veremos qué pasó en 2026, por qué Google no dio marcha atrás y si Shizuku realmente sirve.",
-      "texto_voz": "Y así fue como todo arrancó en agosto de dos mil veinticinco. En la siguiente parte veremos qué pasó en dos mil veintiséis, por qué gúgol no dio marcha atrás... y si shi su ku realmente sirve.",
-      "duracion_segundos": 10.5,
-      "pausa_despues_segundos": 0.8
+      "transicion_entrada": "slide",
+      "sfx_inicio": "sfx/sfx_boom.wav",
+      "texto_subtitulo": "Y aun con toda esa presión, Google no retrocedió. En la segunda parte vemos qué pasó en 2026, por qué siguieron adelante y si Shizuku realmente nos salva.",
+      "texto_voz": "Y aun con toda esa presión... gúgol no retrocedió. En la segunda parte vemos qué pasó en dos mil veintiséis, por qué siguieron adelante... y si shi su ku realmente nos salva.",
+      "duracion_segundos": 9.5,
+      "pausa_despues_segundos": 0.7
     }
   ]
 }
